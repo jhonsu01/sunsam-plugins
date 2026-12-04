@@ -131,13 +131,28 @@ def main():
             # an empty value means "auto-detect" to the server
             'userConfig': {k: {**{kk: vv for kk, vv in v.items() if kk in USER_CONFIG_KEYS}, 'default': v.get('default', '')} for k, v in m.get('user_config', {}).items()},
             'mcpServers': {server: {'command': 'node', 'args': ['${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs'], 'env': env}},
+            # the only socket the server opens: the app's optional control channel on this computer (open_in_<app> control=true)
+            'network': {'hosts': ['127.0.0.1']},
         }
         with open(os.path.join(out, '.claude-plugin', 'plugin.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(plugin, f, indent=2, ensure_ascii=False)
             f.write('\n')
         with open(os.path.join(out, 'README.md'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(readme(app, m, c, has_shot))
-        entries.append({'name': name, 'source': f'./plugins/{name}', 'description': m['description'], 'version': m['version'], 'category': (c.get('category') or 'productivity').lower(), 'keywords': plugin['keywords'][:6]})
+        # display fields on the entry too: users see them in the listing before installing
+        entries.append({
+            'name': name,
+            'displayName': plugin['displayName'],
+            'source': f'./plugins/{name}',
+            'description': m['description'],
+            'version': m['version'],
+            'author': plugin['author'],
+            'homepage': plugin['homepage'],
+            'repository': REPO,
+            'license': plugin['license'],
+            'keywords': plugin['keywords'],
+            'category': (c.get('category') or 'productivity').lower(),
+        })
         print(f'{name} {m["version"]} ok')
     mk = {
         'name': 'sunsam-plugins',

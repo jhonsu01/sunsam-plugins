@@ -63,5 +63,10 @@
         "FILMCRAFT_CONTROL_PORT": "${user_config.control_port}"
       }
     }
+  },
+  "network": {
+    "hosts": [
+      "127.0.0.1"
+    ]
   }
 }

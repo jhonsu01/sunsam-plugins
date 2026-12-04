@@ -63,5 +63,10 @@
         "PDFCRAFT_ROOT": "${user_config.pdfcraft_root}"
       }
     }
+  },
+  "network": {
+    "hosts": [
+      "127.0.0.1"
+    ]
   }
 }
