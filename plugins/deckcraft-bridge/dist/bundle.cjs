@@ -37607,8 +37607,20 @@ async function replaceText(s, find, repl, matchCase) {
 
 // src/tools/advanced.ts
 var commandCache;
+function parseCommands(out) {
+  const text = out.trim();
+  if (text.startsWith("[")) return JSON.parse(text);
+  const list = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^(\S+)\s+—\s+(.*)$/.exec(line.trim());
+    if (!m) continue;
+    const p = /^(.*?)(?::\s+(.*)|\s+(→.*))?$/.exec(m[2]);
+    list.push({ id: m[1], label: p[1].trim(), params: (p[2] ?? p[3] ?? "").trim() || null });
+  }
+  return list;
+}
 async function engineCommands() {
-  if (!commandCache) commandCache = JSON.parse(await runCli(["commands"]));
+  if (!commandCache) commandCache = parseCommands(await runCli(["commands"]));
   return commandCache;
 }
 function controlPortOpen(port = CONTROL_PORT, timeoutMs = 800) {

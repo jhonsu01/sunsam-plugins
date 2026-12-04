@@ -1,7 +1,7 @@
 {
   "name": "deckcraft-bridge",
   "displayName": "DeckCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create, edit and convert presentations with the DeckCraft app installed on Windows, macOS or Linux: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images. Not affiliated with DeckCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

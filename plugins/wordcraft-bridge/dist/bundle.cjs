@@ -2986,7 +2986,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve3.call(this, root, ref);
+      let _sch = resolve4.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
         const { schemaId } = this.opts;
@@ -3013,7 +3013,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve3(root, ref) {
+    function resolve4(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3843,7 +3843,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve3(baseURI, relativeURI, options) {
+    function resolve4(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -3876,49 +3876,49 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative, options, skipNormalization) {
+    function resolveComponent(base, relative2, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative = parse3(serialize(relative, options), options);
+        relative2 = parse3(serialize(relative2, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative.scheme) {
-        target.scheme = relative.scheme;
-        target.userinfo = relative.userinfo;
-        target.host = relative.host;
-        target.port = relative.port;
-        target.path = removeDotSegments(relative.path || "");
-        target.query = relative.query;
+      if (!options.tolerant && relative2.scheme) {
+        target.scheme = relative2.scheme;
+        target.userinfo = relative2.userinfo;
+        target.host = relative2.host;
+        target.port = relative2.port;
+        target.path = removeDotSegments(relative2.path || "");
+        target.query = relative2.query;
       } else {
-        if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
-          target.userinfo = relative.userinfo;
-          target.host = relative.host;
-          target.port = relative.port;
-          target.path = removeDotSegments(relative.path || "");
-          target.query = relative.query;
+        if (relative2.userinfo !== void 0 || relative2.host !== void 0 || relative2.port !== void 0) {
+          target.userinfo = relative2.userinfo;
+          target.host = relative2.host;
+          target.port = relative2.port;
+          target.path = removeDotSegments(relative2.path || "");
+          target.query = relative2.query;
         } else {
-          if (!relative.path) {
+          if (!relative2.path) {
             target.path = base.path;
-            if (relative.query !== void 0) {
-              target.query = relative.query;
+            if (relative2.query !== void 0) {
+              target.query = relative2.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative.path[0] === "/") {
-              target.path = removeDotSegments(relative.path);
+            if (relative2.path[0] === "/") {
+              target.path = removeDotSegments(relative2.path);
             } else {
               if ((base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0) && !base.path) {
-                target.path = "/" + relative.path;
+                target.path = "/" + relative2.path;
               } else if (!base.path) {
-                target.path = relative.path;
+                target.path = relative2.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative2.path;
               }
               target.path = removeDotSegments(target.path);
             }
-            target.query = relative.query;
+            target.query = relative2.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3926,7 +3926,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative.fragment;
+      target.fragment = relative2.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4212,7 +4212,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve3,
+      resolve: resolve4,
       resolveComponent,
       equal,
       serialize,
@@ -12230,7 +12230,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve3) {
+function isRecursive(inst, stack, resolve4) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -12240,7 +12240,7 @@ function isRecursive(inst, stack, resolve3) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve3);
+      const answer = isRecursive(child, stack, resolve4);
       if (answer > result)
         result = answer;
     }
@@ -12251,7 +12251,7 @@ function isRecursive(inst, stack, resolve3) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve3) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -12315,7 +12315,7 @@ function isRecursive(inst, stack, resolve3) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve3 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve4 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -28496,12 +28496,12 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve3) => {
+    return new Promise((resolve4) => {
       const json3 = serializeMessage(message);
       if (this._stdout.write(json3)) {
-        resolve3();
+        resolve4();
       } else {
-        this._stdout.once("drain", resolve3);
+        this._stdout.once("drain", resolve4);
       }
     });
   }
@@ -34486,7 +34486,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
+        await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error62) {
@@ -34503,7 +34503,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       const earlyReject = (error62) => {
         reject(error62);
       };
@@ -34581,7 +34581,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve3(parseResult.data);
+            resolve4(parseResult.data);
           }
         } catch (error62) {
           reject(error62);
@@ -34843,12 +34843,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve3, interval);
+      const timeoutId = setTimeout(resolve4, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -35979,7 +35979,7 @@ var McpServer = class {
     let task = createTaskResult.task;
     const pollInterval = task.pollInterval ?? 5e3;
     while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-      await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
+      await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
       const updatedTask = await extra.taskStore.getTask(taskId);
       if (!updatedTask) {
         throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -36634,10 +36634,70 @@ function connectorDir(env = process.env, platform = currentPlatform(), home = os
 
 // src/engine.ts
 var import_child_process = require("child_process");
-var import_fs2 = require("fs");
+var import_fs3 = require("fs");
 var os2 = __toESM(require("os"), 1);
 var path2 = __toESM(require("path"), 1);
 var import_readline = require("readline");
+
+// src/paths.ts
+var import_fs2 = require("fs");
+function resolveOutputPath(opts) {
+  const exists = opts.exists ?? import_fs2.existsSync;
+  const platform = opts.platform ?? currentPlatform();
+  const p = pathFor(platform);
+  const same = (a, b) => sameFile(a, b, platform);
+  if (opts.outputPath) {
+    if (!p.isAbsolute(opts.outputPath)) return { error: `output_path must be an absolute path: ${opts.outputPath}` };
+    const cur = p.extname(opts.outputPath).replace(/^\./, "").toLowerCase();
+    let out = opts.outputPath;
+    if (!cur) out = `${opts.outputPath}.${opts.ext}`;
+    else if (!sameExt(cur, opts.ext)) return { error: `output_path has extension ".${cur}" but the format writes ".${opts.ext}".` };
+    if (exists(out) && !opts.overwrite) return { error: `File already exists (set overwrite: true to replace it): ${out}` };
+    if (same(out, opts.inputPath)) return { error: "output_path must be different from the input file." };
+    return { path: out };
+  }
+  const dir = opts.outputDir ?? p.dirname(opts.inputPath);
+  if (!p.isAbsolute(dir)) return { error: `output_dir must be an absolute path: ${dir}` };
+  const stem = stemOf(opts.inputPath, platform) + (opts.suffix ?? "");
+  let candidate = p.join(dir, `${stem}.${opts.ext}`);
+  for (let i = 2; exists(candidate) && !opts.overwrite || same(candidate, opts.inputPath); i++) {
+    candidate = p.join(dir, `${stem}_${i}.${opts.ext}`);
+  }
+  return { path: candidate };
+}
+function sameExt(a, b) {
+  const norm = (e) => ({ aif: "aiff", tif: "tiff", jpeg: "jpg", m4v: "mp4" })[e.toLowerCase()] ?? e.toLowerCase();
+  return norm(a) === norm(b);
+}
+function sameFile(a, b, platform = currentPlatform()) {
+  const p = pathFor(platform);
+  const ra = p.resolve(a);
+  const rb = p.resolve(b);
+  return platform === "linux" ? ra === rb : ra.toLowerCase() === rb.toLowerCase();
+}
+function stemOf(p, platform = currentPlatform()) {
+  return pathFor(platform).basename(p).replace(/\.[^.]+$/, "");
+}
+function toEnginePath(p, platform = currentPlatform()) {
+  return platform === "win32" ? p.replace(/\\/g, "/") : p;
+}
+function moveFile(src, dst) {
+  if ((0, import_fs2.existsSync)(dst)) (0, import_fs2.unlinkSync)(dst);
+  try {
+    (0, import_fs2.renameSync)(src, dst);
+  } catch (e) {
+    if (e.code !== "EXDEV") throw e;
+    (0, import_fs2.copyFileSync)(src, dst);
+    (0, import_fs2.unlinkSync)(src);
+  }
+}
+
+// src/engine.ts
+var WRITES = /save|export|finish|write|print/i;
+var PATH_KEY = /^(path|file|data|template|source|target|output|out)(_?path)?$/i;
+function isAbsoluteAny(p) {
+  return path2.isAbsolute(p) || /^[A-Za-z]:[\\/]/.test(p);
+}
 var WordCraftToolError = class extends Error {
   constructor(tool, message) {
     super(`${tool}: ${message}`);
@@ -36667,9 +36727,13 @@ var WordCraftSession = class _WordCraftSession {
   closed = false;
   workDir;
   queue = Promise.resolve();
+  staged = /* @__PURE__ */ new Map();
+  written = /* @__PURE__ */ new Map();
+  stageCount = 0;
   constructor(cli, connect2, author) {
-    this.workDir = (0, import_fs2.mkdtempSync)(path2.join(os2.tmpdir(), "wcmcp-"));
-    const args = connect2 ? ["mcp", "--connect", connect2] : ["mcp", ...author ? ["--author", author] : []];
+    this.workDir = import_fs3.realpathSync.native((0, import_fs3.mkdtempSync)(path2.join(os2.tmpdir(), "wcmcp-")));
+    const roots = ["--automation-read-root", this.workDir, "--automation-write-root", this.workDir];
+    const args = connect2 ? ["mcp", ...roots, "--connect", connect2] : ["mcp", ...roots, ...author ? ["--author", author] : []];
     this.proc = (0, import_child_process.spawn)(cli, args, { cwd: this.workDir, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
     running++;
     this.proc.stderr.setEncoding("utf-8");
@@ -36687,6 +36751,11 @@ var WordCraftSession = class _WordCraftSession {
       s.send({ jsonrpc: "2.0", method: "notifications/initialized" });
     } catch (e) {
       s.close();
+      if (connect2 && /--connect is refused/.test(String(e.message))) {
+        throw new Error(
+          "This WordCraft version (0.20 or later) does not let agents drive the open app yet: it turned off --connect until the app confines its control channel (storytold/wordcraft#3695). Run the same steps without live=true (headless) and open the result in WordCraft with open_in_wordcraft."
+        );
+      }
       throw e;
     }
     return s;
@@ -36721,27 +36790,114 @@ var WordCraftSession = class _WordCraftSession {
     this.closed = true;
     running--;
     try {
-      (0, import_fs2.rmSync)(this.workDir, { recursive: true, force: true });
+      (0, import_fs3.rmSync)(this.workDir, { recursive: true, force: true });
     } catch {
     }
   }
   rpc(method, params, timeoutSec = COMMAND_TIMEOUT_SEC) {
-    const run = () => new Promise((resolve3, reject) => {
+    const run = () => new Promise((resolve4, reject) => {
       if (this.closed) return reject(new Error("WordCraft engine is closed."));
       const id = this.nextId++;
       const timer = setTimeout(() => {
         this.pending.delete(id);
         reject(new Error(`WordCraft engine timed out after ${timeoutSec} s (${method}).`));
       }, timeoutSec * 1e3);
-      this.pending.set(id, { resolve: resolve3, reject, timer });
+      this.pending.set(id, { resolve: resolve4, reject, timer });
       this.send({ jsonrpc: "2.0", id, method, params });
     });
     const next = this.queue.then(run, run);
     this.queue = next.catch(() => void 0);
     return next;
   }
+  inside(p) {
+    const rel = path2.relative(this.workDir, path2.resolve(p));
+    return !!rel && !rel.startsWith("..") && !path2.isAbsolute(rel);
+  }
+  /**
+   * Map the absolute file paths in a call's parameters into the session folder (the engine's only root): a file read
+   * is copied in once; a file written goes to its own staging folder and is moved to the requested path (with any
+   * sibling files the engine wrote beside it) when the call succeeds.
+   */
+  stage(name, params) {
+    const moves = [];
+    const writes = WRITES.test(name);
+    const out = { ...params };
+    for (const [k, v] of Object.entries(params)) {
+      if (typeof v !== "string" || !PATH_KEY.test(k) || !isAbsoluteAny(v) || this.inside(v)) continue;
+      const real = path2.resolve(v);
+      const isWrite = writes || !(0, import_fs3.existsSync)(real);
+      if (isWrite) {
+        const dir = path2.join(this.workDir, "out", String(++this.stageCount));
+        (0, import_fs3.mkdirSync)(dir, { recursive: true });
+        const tmp = path2.join(dir, path2.basename(real));
+        moves.push([tmp, real]);
+        out[k] = tmp.replace(/\\/g, "/");
+      } else {
+        let copy = this.staged.get(real);
+        if (!copy) {
+          const dir = path2.join(this.workDir, "in", String(++this.stageCount));
+          (0, import_fs3.mkdirSync)(dir, { recursive: true });
+          copy = path2.join(dir, path2.basename(real));
+          (0, import_fs3.cpSync)(real, copy, { recursive: (0, import_fs3.statSync)(real).isDirectory() });
+          this.staged.set(real, copy);
+        }
+        out[k] = copy.replace(/\\/g, "/");
+      }
+    }
+    return { params: out, moves };
+  }
+  commit(moves) {
+    for (const [tmp, dst] of moves) {
+      const dir = path2.dirname(tmp);
+      if (!(0, import_fs3.existsSync)(dir)) continue;
+      (0, import_fs3.mkdirSync)(path2.dirname(dst), { recursive: true });
+      for (const entry of (0, import_fs3.readdirSync)(dir)) {
+        const from = path2.join(dir, entry);
+        const to = entry === path2.basename(tmp) ? dst : path2.join(path2.dirname(dst), entry);
+        if (to !== dst && (0, import_fs3.existsSync)(to)) continue;
+        if ((0, import_fs3.statSync)(from).isDirectory()) {
+          (0, import_fs3.cpSync)(from, to, { recursive: true });
+          (0, import_fs3.rmSync)(from, { recursive: true, force: true });
+        } else moveFile(from, to);
+      }
+      this.written.set(tmp.replace(/\\/g, "/"), dst);
+      this.staged.delete(dst);
+    }
+  }
+  discard(moves) {
+    for (const [tmp] of moves) (0, import_fs3.rmSync)(path2.dirname(tmp), { recursive: true, force: true });
+  }
   /** Call one of the engine's MCP tools (execute, new_document, inspect_document, render_page...). */
   async call(tool, args = {}) {
+    const inner = tool === "execute" && args.params && typeof args.params === "object";
+    const st = inner ? this.stage(String(args.command ?? ""), args.params) : this.stage(tool, args);
+    const sent = inner ? { ...args, params: st.params } : st.params;
+    let out;
+    try {
+      out = await this.callRaw(tool, sent);
+    } catch (e) {
+      this.discard(st.moves);
+      throw e;
+    }
+    this.commit(st.moves);
+    return { ...out, value: this.unstage(out.value) };
+  }
+  /** Paths in a result as the user gave them, not as staged in the session folder. */
+  unstage(v) {
+    if (typeof v === "string") {
+      if (!v.includes(path2.basename(this.workDir))) return v;
+      const norm = v.replace(/\\/g, "/");
+      const w = this.written.get(norm);
+      if (w) return w;
+      for (const [real, copy] of this.staged) if (norm === copy.replace(/\\/g, "/")) return real;
+      const m = /[\\/](?:out|in)[\\/]\d+[\\/](.+)$/.exec(v);
+      return m ? m[1] : v;
+    }
+    if (Array.isArray(v)) return v.map((x) => this.unstage(x));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.unstage(x)]));
+    return v;
+  }
+  async callRaw(tool, args) {
     const r = await this.rpc("tools/call", { name: tool, arguments: args });
     if (r.error) throw new WordCraftToolError(tool, r.error.message);
     const result = r.result ?? {};
@@ -36794,19 +36950,19 @@ async function withSession(fn, connect2, author) {
 }
 function runCli(args, timeoutSec = 120) {
   const cli = requireCli();
-  return new Promise((resolve3, reject) => {
-    const cwd = (0, import_fs2.mkdtempSync)(path2.join(os2.tmpdir(), "wcmcp-"));
+  return new Promise((resolve4, reject) => {
+    const cwd = (0, import_fs3.mkdtempSync)(path2.join(os2.tmpdir(), "wcmcp-"));
     (0, import_child_process.execFile)(
       cli,
       args,
       { cwd, windowsHide: true, timeout: timeoutSec * 1e3, maxBuffer: 64 * 1024 * 1024, encoding: "utf-8" },
       (err, stdout, stderr) => {
         try {
-          (0, import_fs2.rmSync)(cwd, { recursive: true, force: true });
+          (0, import_fs3.rmSync)(cwd, { recursive: true, force: true });
         } catch {
         }
         if (err) reject(new Error(`wordcraft-cli ${args[0]}: ${(stderr || stdout || err.message).toString().trim()}`));
-        else resolve3(stdout);
+        else resolve4(stdout);
       }
     );
   });
@@ -36815,49 +36971,6 @@ function runCli(args, timeoutSec = 120) {
 // src/tools/common.ts
 var import_fs5 = require("fs");
 var path4 = __toESM(require("path"), 1);
-
-// src/paths.ts
-var import_fs3 = require("fs");
-function resolveOutputPath(opts) {
-  const exists = opts.exists ?? import_fs3.existsSync;
-  const platform = opts.platform ?? currentPlatform();
-  const p = pathFor(platform);
-  const same = (a, b) => sameFile(a, b, platform);
-  if (opts.outputPath) {
-    if (!p.isAbsolute(opts.outputPath)) return { error: `output_path must be an absolute path: ${opts.outputPath}` };
-    const cur = p.extname(opts.outputPath).replace(/^\./, "").toLowerCase();
-    let out = opts.outputPath;
-    if (!cur) out = `${opts.outputPath}.${opts.ext}`;
-    else if (!sameExt(cur, opts.ext)) return { error: `output_path has extension ".${cur}" but the format writes ".${opts.ext}".` };
-    if (exists(out) && !opts.overwrite) return { error: `File already exists (set overwrite: true to replace it): ${out}` };
-    if (same(out, opts.inputPath)) return { error: "output_path must be different from the input file." };
-    return { path: out };
-  }
-  const dir = opts.outputDir ?? p.dirname(opts.inputPath);
-  if (!p.isAbsolute(dir)) return { error: `output_dir must be an absolute path: ${dir}` };
-  const stem = stemOf(opts.inputPath, platform) + (opts.suffix ?? "");
-  let candidate = p.join(dir, `${stem}.${opts.ext}`);
-  for (let i = 2; exists(candidate) && !opts.overwrite || same(candidate, opts.inputPath); i++) {
-    candidate = p.join(dir, `${stem}_${i}.${opts.ext}`);
-  }
-  return { path: candidate };
-}
-function sameExt(a, b) {
-  const norm = (e) => ({ aif: "aiff", tif: "tiff", jpeg: "jpg", m4v: "mp4" })[e.toLowerCase()] ?? e.toLowerCase();
-  return norm(a) === norm(b);
-}
-function sameFile(a, b, platform = currentPlatform()) {
-  const p = pathFor(platform);
-  const ra = p.resolve(a);
-  const rb = p.resolve(b);
-  return platform === "linux" ? ra === rb : ra.toLowerCase() === rb.toLowerCase();
-}
-function stemOf(p, platform = currentPlatform()) {
-  return pathFor(platform).basename(p).replace(/\.[^.]+$/, "");
-}
-function toEnginePath(p, platform = currentPlatform()) {
-  return platform === "win32" ? p.replace(/\\/g, "/") : p;
-}
 
 // src/links.ts
 var import_fs4 = require("fs");
@@ -37043,11 +37156,11 @@ async function engineCommands() {
   return commandCache;
 }
 function controlPortOpen(port = CONTROL_PORT, timeoutMs = 800) {
-  return new Promise((resolve3) => {
+  return new Promise((resolve4) => {
     const sock = net.connect({ host: "127.0.0.1", port });
     const done = (ok) => {
       sock.destroy();
-      resolve3(ok);
+      resolve4(ok);
     };
     sock.setTimeout(timeoutMs, () => done(false));
     sock.once("connect", () => done(true));
@@ -37055,11 +37168,11 @@ function controlPortOpen(port = CONTROL_PORT, timeoutMs = 800) {
   });
 }
 function appRunning() {
-  return new Promise((resolve3) => {
+  return new Promise((resolve4) => {
     if (process.platform === "win32") {
-      (0, import_child_process2.execFile)("tasklist", ["/FI", "IMAGENAME eq wordcraft.exe", "/NH"], { windowsHide: true }, (err, out) => resolve3(!err && /wordcraft\.exe/i.test(out)));
+      (0, import_child_process2.execFile)("tasklist", ["/FI", "IMAGENAME eq wordcraft.exe", "/NH"], { windowsHide: true }, (err, out) => resolve4(!err && /wordcraft\.exe/i.test(out)));
     } else {
-      (0, import_child_process2.execFile)("pgrep", ["-xi", "wordcraft"], (err, out) => resolve3(!err && out.trim().length > 0));
+      (0, import_child_process2.execFile)("pgrep", ["-xi", "wordcraft"], (err, out) => resolve4(!err && out.trim().length > 0));
     }
   });
 }
@@ -37088,7 +37201,7 @@ function registerAdvancedTools(server) {
     "list_wordcraft_catalog",
     {
       title: "List commands, styles, templates, formats",
-      description: "What WordCraft can do: commands (615 engine commands with parameters and ribbon location, for run_wordcraft_commands), styles (paragraph, character and table styles of a new document or of input_path), templates (new document templates), formats (open and save).",
+      description: "What WordCraft can do: commands (670+ engine commands with parameters and ribbon location, for run_wordcraft_commands), styles (paragraph, character and table styles of a new document or of input_path), templates (new document templates), formats (open and save).",
       inputSchema: {
         kind: external_exports.enum(["commands", "styles", "templates", "formats"]),
         filter: external_exports.string().optional().describe("Case-insensitive text to match (id, label or ribbon location)."),
@@ -37126,7 +37239,7 @@ function registerAdvancedTools(server) {
     "run_wordcraft_commands",
     {
       title: "Run WordCraft engine commands",
-      description: `Advanced: run any of WordCraft's 615 engine commands in order (text.*, format.*, para.*, styles.*, table.*, insert.*, layout.*, references.*, review.*, mailings.*, design.*, equation.*, chart.*, smartArt.*, fields.*...) plus the engine tools new_document / open_document / type_text / select_text / get_text / inspect_document / render_page / save_document (step id = the tool name), on a new document, a template or an opened file, then save. Parameters can use "$steps[N].field" for a value returned by step N (0-based). With live=true the steps drive the open WordCraft app instead.`,
+      description: `Advanced: run any of WordCraft's 670+ engine commands in order (text.*, format.*, para.*, styles.*, table.*, insert.*, layout.*, references.*, review.*, mailings.*, design.*, equation.*, chart.*, smartArt.*, fields.*...) plus the engine tools new_document / open_document / type_text / select_text / get_text / inspect_document / render_page / save_document (step id = the tool name), on a new document, a template or an opened file, then save. Parameters can use "$steps[N].field" for a value returned by step N (0-based). With live=true the steps drive the open WordCraft app instead (WordCraft 0.19 and earlier; 0.20 turned agent control of the app off for now).`,
       inputSchema: {
         steps: external_exports.array(external_exports.object({ id: external_exports.string(), params: external_exports.record(external_exports.string(), external_exports.any()).optional() })).max(2e3).default([]),
         stop_on_error: external_exports.boolean().default(true),
@@ -37140,7 +37253,7 @@ function registerAdvancedTools(server) {
         overwrite: external_exports.boolean().default(false),
         ...exportOptionsSchema,
         preview_page: external_exports.number().int().min(1).optional().describe("Return an image of this page."),
-        live: external_exports.boolean().default(false).describe(`Drive the open WordCraft app (control port ${CONTROL_PORT}) instead of a headless engine.`)
+        live: external_exports.boolean().default(false).describe(`Drive the open WordCraft app (control port ${CONTROL_PORT}) instead of a headless engine (WordCraft 0.19 and earlier).`)
       },
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false }
     },
@@ -37929,7 +38042,7 @@ function createServer() {
   const server = new McpServer(
     { name: "wordcraft-mcp-server", version: readPackageVersion() },
     {
-      instructions: "Writes and edits documents with the engine of the locally installed WordCraft (Windows, macOS, Linux), an open-source Word-class word processor: new documents from headings, paragraphs, lists, tables, images, a table of contents and footnotes (blank or from letter / resume / report templates) with page size, margins, headers, footers and page numbers; find and replace, comments and tracked changes in existing documents; mail merge from CSV or spreadsheets; conversion between docx, doc, pdf, odt, rtf, html, md, tex and txt; text extraction, document info and page previews. All paths must be absolute; inputs are only read; files are never overwritten unless overwrite is true. The engine runs headless and never touches the WordCraft app unless live=true. list_wordcraft_catalog lists the 615 engine commands and the styles; run_wordcraft_commands runs any of them. " + LINK_INSTRUCTIONS
+      instructions: "Writes and edits documents with the engine of the locally installed WordCraft (Windows, macOS, Linux), an open-source Word-class word processor: new documents from headings, paragraphs, lists, tables, images, a table of contents and footnotes (blank or from letter / resume / report templates) with page size, margins, headers, footers and page numbers; find and replace, comments and tracked changes in existing documents; mail merge from CSV or spreadsheets; conversion between docx, doc, pdf, odt, rtf, html, md, tex and txt; text extraction, document info and page previews. All paths must be absolute; inputs are only read; files are never overwritten unless overwrite is true. The engine runs headless and never touches the WordCraft app unless live=true. list_wordcraft_catalog lists the 670+ engine commands and the styles; run_wordcraft_commands runs any of them. " + LINK_INSTRUCTIONS
     }
   );
   registerDocumentTools(server);

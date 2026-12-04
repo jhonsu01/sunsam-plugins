@@ -88,7 +88,7 @@
       "name": "filmcraft-bridge",
       "source": "./plugins/filmcraft-bridge",
       "description": "Split, trim, edit (effects, color looks, titles, speed, audio), join, convert and export video with the FilmCraft editor installed on Windows, macOS or Linux, and keep every edit editable. Not affiliated with FilmCraft or Storytold.",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "category": "design",
       "keywords": [
         "filmcraft",
@@ -118,7 +118,7 @@
       "name": "wordcraft-bridge",
       "source": "./plugins/wordcraft-bridge",
       "description": "Write, edit (find/replace, comments, tracked changes), mail-merge, convert and preview documents with the WordCraft word processor installed on Windows, macOS or Linux. Not affiliated with WordCraft or Storytold.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "productivity",
       "keywords": [
         "wordcraft",
@@ -148,7 +148,7 @@
       "name": "deckcraft-bridge",
       "source": "./plugins/deckcraft-bridge",
       "description": "Create, edit and convert presentations with the DeckCraft app installed on Windows, macOS or Linux: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images. Not affiliated with DeckCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "keywords": [
         "deckcraft",

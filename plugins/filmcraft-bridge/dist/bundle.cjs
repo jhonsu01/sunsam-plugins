@@ -37061,7 +37061,8 @@ function collectInputs(paths, dir) {
 async function probeMedia(input2) {
   const raw = JSON.parse(await runCli(["probe", input2, "--compact"]));
   const v = raw["video"];
-  const a = raw["audio"];
+  const streams = Array.isArray(raw["audio_streams"]) ? raw["audio_streams"] : raw["audio"] ? [raw["audio"]] : [];
+  const a = streams[0];
   return {
     name: raw["name"],
     kind: raw["kind"],
@@ -37077,7 +37078,7 @@ async function probeMedia(input2) {
       has_alpha: v.has_alpha,
       bitrate: v.bitrate
     } : null,
-    audio: a ? { codec: a.codec, channels: a.channels, sample_rate: a.sample_rate, bits_per_sample: a.bits_per_sample } : null,
+    audio: a ? { codec: a.codec, channels: a.channels, sample_rate: a.sample_rate, bits_per_sample: a.bits_per_sample, ...streams.length > 1 ? { streams: streams.length } : {} } : null,
     raw
   };
 }

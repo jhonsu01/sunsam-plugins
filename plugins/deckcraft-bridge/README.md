@@ -4,7 +4,7 @@ Create, edit and convert presentations with the DeckCraft app installed on Windo
 
 ![DeckCraft Bridge: example result](assets/screenshot.png)
 
-Make slide decks with the DeckCraft you already have installed on Windows, macOS or Linux (tested with 0.6.1 on Windows 11), the open-source, PowerPoint-class presentation app.
+Make slide decks with the DeckCraft you already have installed on Windows, macOS or Linux (tested with 0.20.0 on Windows 11), the open-source, PowerPoint-class presentation app.
 
 - **Create** presentations from a list of slides: title, subtitle, bullets with levels in one or two columns, pictures (kept in proportion), charts, tables, shapes and text boxes, speaker notes, backgrounds (text turns white on dark ones), transitions and bullet animations; or from a plain outline.
 - **Design** with 8 themes, colour and font schemes, widescreen or 4:3 slides, slide numbers and footers.
@@ -44,7 +44,7 @@ All settings are optional; leave them empty to auto-detect.
 
 ## What this plugin runs, reads and sends
 
-- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/deckcraft-mcp-server](https://github.com/jhonsu01/deckcraft-mcp-server) version 1.0.0 (source code, tests and changelog are in that repository).
+- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/deckcraft-mcp-server](https://github.com/jhonsu01/deckcraft-mcp-server) version 1.0.1 (source code, tests and changelog are in that repository).
 - The server runs the **DeckCraft engine installed on your computer** (`deckcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_deckcraft` does it start the DeckCraft desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above (`DECKCRAFT_DIR`, `DECKCRAFT_CLI`, `DECKCRAFT_CONTROL_PORT`).
