@@ -37557,12 +37557,8 @@ var BlockWriter = class {
         break;
       }
       case "page_break":
-        if (this.fresh) await this.s.cmd("text.pageBreak");
-        else {
-          await this.s.cmd("text.newParagraph");
-          await this.s.cmd("text.pageBreak");
-        }
-        this.fresh = true;
+        await this.newBlock("Normal");
+        await this.s.cmd("text.pageBreak");
         break;
       case "toc":
         await this.newBlock("Normal");
@@ -37603,17 +37599,25 @@ async function applyPageSetup(s, o) {
   if (o.margins) await s.cmd("layout.margins", { preset: o.margins });
 }
 async function applyHeadersFooters(s, o) {
-  if (o.header) {
-    await s.cmd("insert.header", { text: o.header });
+  const numbers = o.page_numbers && o.page_numbers !== "none" ? o.page_numbers : void 0;
+  const area = async (kind, text, withNumber) => {
+    if (!text) return;
+    await s.cmd(`insert.${kind}`, { text });
+    if (withNumber) {
+      await s.cmd("caret.end");
+      await s.cmd("text.newParagraph");
+      await s.cmd("insert.pageNumber", { position: "current" });
+      await s.cmd("para.align", { value: "center" });
+    }
     await s.cmd("insert.closeHeader");
-  }
-  if (o.page_numbers && o.page_numbers !== "none") {
-    if (o.page_numbers === "bottom" && !o.footer) await s.cmd("insert.footer", { preset: "pageNumber" });
-    else await s.cmd("insert.pageNumber", { position: o.page_numbers, align: "center" });
+  };
+  await area("header", o.header, numbers === "top");
+  await area("footer", o.footer, numbers === "bottom");
+  if (numbers === "bottom" && !o.footer) {
+    await s.cmd("insert.footer", { preset: "pageNumber" });
     await s.cmd("insert.closeHeader");
-  }
-  if (o.footer) {
-    await s.cmd("insert.footer", { text: o.footer });
+  } else if (numbers === "top" && !o.header) {
+    await s.cmd("insert.pageNumber", { position: "top", align: "center" });
     await s.cmd("insert.closeHeader");
   }
 }

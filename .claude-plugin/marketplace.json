@@ -118,7 +118,7 @@
       "name": "wordcraft-bridge",
       "source": "./plugins/wordcraft-bridge",
       "description": "Write, edit (find/replace, comments, tracked changes), mail-merge, convert and preview documents with the WordCraft word processor installed on Windows, macOS or Linux. Not affiliated with WordCraft or Storytold.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "productivity",
       "keywords": [
         "wordcraft",

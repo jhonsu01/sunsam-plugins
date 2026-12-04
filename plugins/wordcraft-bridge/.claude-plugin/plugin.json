@@ -1,7 +1,7 @@
 {
   "name": "wordcraft-bridge",
   "displayName": "WordCraft Bridge",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Write, edit (find/replace, comments, tracked changes), mail-merge, convert and preview documents with the WordCraft word processor installed on Windows, macOS or Linux. Not affiliated with WordCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",
