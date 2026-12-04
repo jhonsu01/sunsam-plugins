@@ -7,7 +7,12 @@ released .mcpb, checks its SHA-256 against the marketplace, and writes plugins/<
   README.md, LICENSE, assets/icon.png (and assets/screenshot.png when present in screenshots/)
 and the root .claude-plugin/marketplace.json, so the repository is also a Claude Code marketplace.
 
-Usage: python scripts/build.py            (re-run after any connector release)
+Usage: python scripts/build.py            (rebuild; fails if a release is not in releases.lock.json)
+       python scripts/build.py --accept   (after a connector release: review it, then record its SHA-256 in the lock)
+
+The SHA-256 of every accepted .mcpb is pinned in releases.lock.json, committed here: the marketplace that supplies the
+download URLs cannot also vouch for what they download. Listing metadata is checked too (author fixed in this script,
+links only to github.com/jhonsu01).
 """
 import hashlib, io, json, os, re, shutil, sys, urllib.request, zipfile
 
@@ -15,6 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKETPLACE = 'https://raw.githubusercontent.com/jhonsu01/marketplace-SunsamCode/main/marketplace.json'
 REPO = 'https://github.com/jhonsu01/sunsam-plugins'
 CRAFT = ['designcraft', 'effectcraft', 'lightcraft', 'photocraft', 'vectorcraft', 'filmcraft', 'pdfcraft', 'wordcraft', 'soundcraft', 'deckcraft', 'gridcraft']
+LOCK = os.path.join(ROOT, 'releases.lock.json')
+AUTHOR = {'name': 'Jhon Supelano', 'url': 'https://github.com/jhonsu01'}
+OUR_REPO = re.compile(r'^https://github\.com/jhonsu01/[A-Za-z0-9._-]+$')
+SAFE_NAME = re.compile(r'^[A-Za-z0-9 ._-]{1,40}$')
 USER_CONFIG_KEYS = {'type', 'title', 'description', 'required', 'default', 'sensitive', 'min', 'max'}
 
 
@@ -82,11 +91,19 @@ Issues and questions: [{c['repository']}/issues]({c['repository']}/issues). Priv
 
 ## License
 
-{m['license']}. {App} is an open-source project by Storytold (MIT or Apache-2.0). This plugin is a community project by {m['author']['name']}; it is not affiliated with or endorsed by {App}, Storytold or Anthropic.
+{m['license']}. {App} is an open-source project by Storytold (MIT or Apache-2.0). This plugin is a community project by {AUTHOR['name']}; it is not affiliated with or endorsed by {App}, Storytold or Anthropic.
 """
 
 
+def checked_repo(app, url):
+    if not OUR_REPO.match(url or ''):
+        sys.exit(f'{app}: repository {url!r} is not a https://github.com/jhonsu01/<repo> URL')
+    return url
+
+
 def main():
+    accept = '--accept' in sys.argv[1:]
+    lock = json.load(open(LOCK, encoding='utf-8')) if os.path.exists(LOCK) else {}
     market = json.loads(fetch(MARKETPLACE))
     conns = {c['name'].replace('-mcp-server', ''): c for c in market['connectors']}
     entries = []
@@ -96,8 +113,18 @@ def main():
         digest = hashlib.sha256(blob).hexdigest()
         if digest != c['mcpb']['sha256']:
             sys.exit(f'{app}: SHA-256 mismatch ({digest} != {c["mcpb"]["sha256"]})')
+        pinned = lock.get(app, {})
+        if pinned.get('sha256') != digest:
+            if not accept:
+                sys.exit(f'{app}: {c["mcpb"]["url"]} ({digest}) is not the release pinned in releases.lock.json '
+                         f'({pinned.get("version")} {pinned.get("sha256")}). Review it, then run with --accept.')
+            lock[app] = {'version': c['version'], 'url': c['mcpb']['url'], 'sha256': digest}
+            print(f'{app}: accepted {c["version"]} {digest}')
         z = zipfile.ZipFile(io.BytesIO(blob))
         m = json.loads(z.read('manifest.json'))
+        repo = checked_repo(app, c['repository'])
+        if not SAFE_NAME.match(m['display_name']):
+            sys.exit(f'{app}: unexpected display name {m["display_name"]!r}')
         name = f'{app}-bridge'
         out = os.path.join(ROOT, 'plugins', name)
         shutil.rmtree(out, ignore_errors=True)
@@ -118,14 +145,14 @@ def main():
             'displayName': m['display_name'],
             'version': m['version'],
             'description': m['description'],
-            'author': {'name': m['author']['name'], 'url': m['author'].get('url', 'https://github.com/jhonsu01')},
-            'homepage': c['repository'],
+            'author': AUTHOR,
+            'homepage': repo,
             'repository': REPO,
             'license': m['license'],
             'keywords': [k for k in m.get('keywords', []) if re.fullmatch(r'[a-z0-9-]+', k)][:12],
             'icon': './assets/icon.png',
-            'documentationUrl': c['repository'] + '#readme',
-            'supportUrl': c['repository'] + '/issues',
+            'documentationUrl': repo + '#readme',
+            'supportUrl': repo + '/issues',
             'privacyPolicyUrl': REPO + '/blob/main/PRIVACY.md',
             # every option gets a default: Cowork ignores a server whose ${user_config.*} option has none (it never prompts);
             # an empty value means "auto-detect" to the server
@@ -160,6 +187,10 @@ def main():
         'metadata': {'description': 'Craft Bridges: community Claude Code plugins that connect Claude to the open-source Craft apps installed on your computer.', 'version': '1.0.0'},
         'plugins': entries,
     }
+    if accept:
+        with open(LOCK, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(dict(sorted(lock.items())), f, indent=2)
+            f.write('\n')
     os.makedirs(os.path.join(ROOT, '.claude-plugin'), exist_ok=True)
     with open(os.path.join(ROOT, '.claude-plugin', 'marketplace.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(mk, f, indent=2, ensure_ascii=False)

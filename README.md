@@ -31,7 +31,8 @@ Each plugin needs its Craft app (with its `-cli` engine) and Node.js 20 or later
 ## How the plugins are built
 
 `scripts/build.py` downloads each connector's released `.mcpb` from its own repository, checks its SHA-256 against
-the [Sunsam Code marketplace](https://github.com/jhonsu01/marketplace-SunsamCode), and writes the plugin folder:
+the one pinned in [`releases.lock.json`](releases.lock.json) (committed here; a new release is reviewed and then
+accepted with `--accept`), and writes the plugin folder:
 `.claude-plugin/plugin.json`, the readable server bundle `dist/bundle.cjs`, the README, the license, the icon and a
 screenshot (`screenshots/`). The source code, tests and changelog of every server are in its repository, linked from
 each plugin's README. The same servers are also published as Claude Desktop extensions (`.mcpb`), for Codex and
