@@ -1,7 +1,8 @@
 # Privacy policy
 
 Applies to every plugin in this repository (the Craft Bridges: DesignCraft, EffectCraft, LightCraft, PhotoCraft,
-VectorCraft, FilmCraft, PdfCraft, WordCraft, SoundCraft, DeckCraft and GridCraft Bridge). Last updated 2026-10-14.
+VectorCraft, FilmCraft, PdfCraft, WordCraft, SoundCraft, DeckCraft, GridCraft, FigCraft, AniCraft, TextureCraft,
+MaterialCraft and MailCraft Bridge). Last updated 2026-12-05.
 
 ## What the plugins do with your data
 
@@ -14,6 +15,7 @@ VectorCraft, FilmCraft, PdfCraft, WordCraft, SoundCraft, DeckCraft and GridCraft
   under your control.
 - **No personal data is collected.** The plugins only see the file paths and settings you give them. Their settings
   (an install folder, an executable path, a port number) are stored by Claude in your own settings.
+- MailCraft Bridge reads mail files and writes drafts as .eml files; it never sends mail, signs in or changes accounts.
 - The only network socket is optional and local: when you ask a plugin to open a Craft app with its control channel,
   that app listens on `127.0.0.1` (your own machine) so the plugin can drive it.
 

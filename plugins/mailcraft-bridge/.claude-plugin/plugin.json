@@ -1,0 +1,62 @@
+{
+  "name": "mailcraft-bridge",
+  "displayName": "MailCraft Bridge",
+  "version": "1.0.1",
+  "description": "Read, search and convert mail with the MailCraft app installed on Windows, macOS or Linux: messages of mailboxes, .eml, .mbox and Outlook .pst files, calendars and contacts, conversion between .mailcraft, .mbox, .eml, .ics and .vcf, and drafts saved as .eml. Never sends mail. Not affiliated with MailCraft or UCS Labs.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "homepage": "https://github.com/jhonsu01/mailcraft-mcp-server",
+  "repository": "https://github.com/jhonsu01/sunsam-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mailcraft",
+    "email",
+    "mail",
+    "outlook",
+    "eml",
+    "mbox",
+    "pst",
+    "calendar",
+    "contacts",
+    "ics",
+    "vcf",
+    "windows"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/jhonsu01/mailcraft-mcp-server#readme",
+  "supportUrl": "https://github.com/jhonsu01/mailcraft-mcp-server/issues",
+  "privacyPolicyUrl": "https://github.com/jhonsu01/sunsam-plugins/blob/main/PRIVACY.md",
+  "userConfig": {
+    "mailcraft_dir": {
+      "type": "directory",
+      "title": "MailCraft folder",
+      "description": "Install folder of MailCraft (or MailCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\MailCraft, C:\\Program Files\\ArtCraft\\MailCraft, /Applications/MailCraft.app, /usr/bin, /opt/mailcraft or PATH.",
+      "required": false,
+      "default": ""
+    },
+    "mailcraft_cli": {
+      "type": "file",
+      "title": "mailcraft-cli executable (optional)",
+      "description": "Only if mailcraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "mailcraft": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs"
+      ],
+      "env": {
+        "MAILCRAFT_DIR": "${user_config.mailcraft_dir}",
+        "MAILCRAFT_CLI": "${user_config.mailcraft_cli}"
+      }
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

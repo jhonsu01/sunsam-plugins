@@ -1,0 +1,62 @@
+{
+  "name": "anicraft-bridge",
+  "displayName": "AniCraft Bridge",
+  "version": "1.0.0",
+  "description": "Make 2D animations with the AniCraft app installed on Windows, macOS or Linux: layers of shapes and text with eased keyframe tweens, edits of .anicraft and Animate .fla files, and export to GIF, MP4, WebM, animated PNG / WebP, HTML, Lottie and sprite sheets. Not affiliated with AniCraft or Storytold.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "homepage": "https://github.com/jhonsu01/anicraft-mcp-server",
+  "repository": "https://github.com/jhonsu01/sunsam-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "anicraft",
+    "animation",
+    "animate",
+    "2d",
+    "gif",
+    "lottie",
+    "mp4",
+    "tween",
+    "keyframes",
+    "fla",
+    "windows",
+    "macos"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/jhonsu01/anicraft-mcp-server#readme",
+  "supportUrl": "https://github.com/jhonsu01/anicraft-mcp-server/issues",
+  "privacyPolicyUrl": "https://github.com/jhonsu01/sunsam-plugins/blob/main/PRIVACY.md",
+  "userConfig": {
+    "anicraft_dir": {
+      "type": "directory",
+      "title": "AniCraft folder",
+      "description": "Install folder of AniCraft (or AniCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\AniCraft, C:\\Program Files\\ArtCraft\\AniCraft, /Applications/AniCraft.app, /usr/bin, /opt/anicraft or PATH.",
+      "required": false,
+      "default": ""
+    },
+    "anicraft_cli": {
+      "type": "file",
+      "title": "anicraft-cli executable (optional)",
+      "description": "Only if anicraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "anicraft": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs"
+      ],
+      "env": {
+        "ANICRAFT_DIR": "${user_config.anicraft_dir}",
+        "ANICRAFT_CLI": "${user_config.anicraft_cli}"
+      }
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

@@ -1,4 +1,9 @@
 {
+  "anicraft": {
+    "version": "1.0.0",
+    "url": "https://github.com/jhonsu01/anicraft-mcp-server/releases/download/v1.0.0/anicraft-mcp-server.mcpb",
+    "sha256": "76b69ce8f6842e530fc22d6848181585a771ba6a750f3bafa1834e0400b95bb5"
+  },
   "deckcraft": {
     "version": "1.0.1",
     "url": "https://github.com/jhonsu01/deckcraft-mcp-server/releases/download/v1.0.1/deckcraft-mcp-server.mcpb",
@@ -13,6 +18,11 @@
     "version": "1.0.5",
     "url": "https://github.com/jhonsu01/effectcraft-mcp-server/releases/download/v1.0.5/effectcraft-mcp-server.mcpb",
     "sha256": "27bd9ce3741eb0edfd16f03b0104c5c764a369340207fac5adc639d28ab9d041"
+  },
+  "figcraft": {
+    "version": "1.0.0",
+    "url": "https://github.com/jhonsu01/figcraft-mcp-server/releases/download/v1.0.0/figcraft-mcp-server.mcpb",
+    "sha256": "8d6c3da8a305363961b93930eafc01f53d35134174aa72693294a455fb6c63bf"
   },
   "filmcraft": {
     "version": "1.1.5",
@@ -29,6 +39,16 @@
     "url": "https://github.com/jhonsu01/lightcraft-mcp-server/releases/download/v1.0.3/lightcraft-mcp-server.mcpb",
     "sha256": "e05f7cdc62b670cd72fac1e6227ba74d9eacb6d1e8bdee779d0b8185be503722"
   },
+  "mailcraft": {
+    "version": "1.0.1",
+    "url": "https://github.com/jhonsu01/mailcraft-mcp-server/releases/download/v1.0.1/mailcraft-mcp-server.mcpb",
+    "sha256": "6da7afd8d74d12cee368525567efabdd7d83684e671a82b02ff6c856daee6b88"
+  },
+  "materialcraft": {
+    "version": "1.0.1",
+    "url": "https://github.com/jhonsu01/materialcraft-mcp-server/releases/download/v1.0.1/materialcraft-mcp-server.mcpb",
+    "sha256": "84fc5ad25b0e50c31e7738d269eeeebd1b7e20241de174f5e3521c3b67bb6769"
+  },
   "pdfcraft": {
     "version": "1.0.3",
     "url": "https://github.com/jhonsu01/pdfcraft-mcp-server/releases/download/v1.0.3/pdfcraft-mcp-server.mcpb",
@@ -43,6 +63,11 @@
     "version": "1.0.0",
     "url": "https://github.com/jhonsu01/soundcraft-mcp-server/releases/download/v1.0.0/soundcraft-mcp-server.mcpb",
     "sha256": "c0ef32539d11237452b9bad515df28b8cb898a0d8ac8da24650cda8780589a04"
+  },
+  "texturecraft": {
+    "version": "1.0.0",
+    "url": "https://github.com/jhonsu01/texturecraft-mcp-server/releases/download/v1.0.0/texturecraft-mcp-server.mcpb",
+    "sha256": "872a606fd6022340fa64d428e5b4b6c84ad1b9c94b7dd5ce917df318bd7ebe67"
   },
   "vectorcraft": {
     "version": "1.0.5",

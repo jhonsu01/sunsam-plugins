@@ -1,9 +1,9 @@
 # Craft Bridges for Claude
 
-Community **Claude Code plugins** that connect Claude to the open-source **Craft apps** by Storytold installed on your
+Community **Claude Code plugins** that connect Claude to the open-source **Craft apps** (by Storytold, and MailCraft by UCS Labs) installed on your
 computer, on Windows, macOS and Linux. Each plugin adds a local MCP server whose tools create, edit, convert and preview
 files with the app's own engine: page layouts, motion graphics, photos, vector art, video, PDFs, documents, music,
-presentations and spreadsheets. Everything runs locally; nothing is sent anywhere.
+presentations, spreadsheets, interface designs, 2D animation, 3D textures, materials and mail files. Everything runs locally; nothing is sent anywhere.
 
 | Plugin | What it does |
 | --- | --- |
@@ -18,6 +18,11 @@ presentations and spreadsheets. Everything runs locally; nothing is sent anywher
 | [SoundCraft Bridge](plugins/soundcraft-bridge) | Music and audio: multitrack songs, synth and drum notes, effects, mixdowns with LUFS, stems, MIDI |
 | [DeckCraft Bridge](plugins/deckcraft-bridge) | Presentations: slides with bullets, pictures, charts, tables, notes, themes; PowerPoint pptx and PDF |
 | [GridCraft Bridge](plugins/gridcraft-bridge) | Spreadsheets: live formulas, tables, conditional formatting, charts and PivotTables; xlsx, csv, PDF |
+| [FigCraft Bridge](plugins/figcraft-bridge) | Interface design: frames with auto layout, components and instances, design review; PNG, SVG, PDF |
+| [AniCraft Bridge](plugins/anicraft-bridge) | 2D animation: shapes and text with eased keyframe tweens; GIF, MP4, HTML, Lottie, sprite sheets |
+| [TextureCraft Bridge](plugins/texturecraft-bridge) | 3D texturing: fills, patterns, materials, pictures and decals on meshes, baking; glTF, Unreal, Unity textures |
+| [MaterialCraft Bridge](plugins/materialcraft-bridge) | PBR materials from a photo or values, Substance .sbs packages cooked into maps, 3D renders |
+| [MailCraft Bridge](plugins/mailcraft-bridge) | Mail files: read and search mailboxes, .eml, .mbox, .pst, calendars and contacts, convert, drafts; never sends |
 
 ## Install in Claude Code
 
