@@ -1,7 +1,7 @@
 {
   "name": "anicraft-bridge",
   "displayName": "AniCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make 2D animations with the AniCraft app installed on Windows, macOS or Linux: layers of shapes and text with eased keyframe tweens, edits of .anicraft and Animate .fla files, and export to GIF, MP4, WebM, animated PNG / WebP, HTML, Lottie and sprite sheets. Not affiliated with AniCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

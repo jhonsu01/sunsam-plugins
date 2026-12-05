@@ -36737,6 +36737,10 @@ var AniCraftSession = class _AniCraftSession {
   workDir;
   queue = Promise.resolve();
   staged = /* @__PURE__ */ new Map();
+  /** Whether a save or export command may replace a file that already exists (set from the tool's `overwrite`). */
+  overwrite = false;
+  /** Files this session wrote: later saves in the same job may replace them. */
+  created = /* @__PURE__ */ new Set();
   written = /* @__PURE__ */ new Map();
   stageCount = 0;
   constructor(cli, extra) {
@@ -36852,13 +36856,15 @@ var AniCraftSession = class _AniCraftSession {
     for (const [k, v] of Object.entries(params)) {
       if (typeof v !== "string" || !PATH_KEY.test(k) || !isAbsoluteAny(v) || this.inside(v)) continue;
       const real = path2.resolve(v);
+      if (writes && (0, import_fs3.existsSync)(real) && !this.overwrite && !this.created.has(real)) throw new Error(`${v} already exists. Pass overwrite: true to replace it.`);
       if (writes || !(0, import_fs3.existsSync)(real)) {
         const dir = path2.join(this.workDir, "out", String(++this.stageCount));
         (0, import_fs3.mkdirSync)(dir, { recursive: true });
         const tmp = path2.join(dir, path2.basename(real));
         moves.push([tmp, real]);
         out[k] = this.enginePath(tmp);
-      } else out[k] = this.input(real);
+      } else if ((0, import_fs3.statSync)(real).isDirectory()) throw new Error(`${v} is a folder; engine commands take files.`);
+      else out[k] = this.input(real);
     }
     return { params: out, moves };
   }
@@ -36876,6 +36882,7 @@ var AniCraftSession = class _AniCraftSession {
           (0, import_fs3.rmSync)(from, { recursive: true, force: true });
         } else moveFile(from, to);
       }
+      this.created.add(dst);
       this.written.set(tmp.replace(/\\/g, "/"), dst);
       this.written.set(this.enginePath(tmp), dst);
       this.staged.delete(dst);
@@ -37059,6 +37066,7 @@ function collectInputs(paths, dir, exts) {
   for (const p of paths) {
     if (!path4.isAbsolute(p)) throw new Error(`Paths must be absolute: ${p}`);
     if (!(0, import_fs5.existsSync)(p) || !(0, import_fs5.statSync)(p).isFile()) throw new Error(`File not found: ${p}`);
+    if (exts && !exts.includes(path4.extname(p).slice(1).toLowerCase())) throw new Error(`Unsupported file type: ${p} (expected ${exts.map((e) => "." + e).join(", ")})`);
     out.push(p);
   }
   if (dir) {
@@ -37264,6 +37272,7 @@ async function extend2(s, layers, frames) {
 }
 async function saveAll(s, base, formats, o = {}) {
   const out = [];
+  s.overwrite = !!base.overwrite;
   const b = { ...base, exts: Object.values(EXT).filter(Boolean) };
   const range = { ...o.from !== void 0 ? { from: o.from } : {}, ...o.to !== void 0 ? { to: o.to } : {} };
   const scale = o.scale !== void 0 ? { scale: o.scale } : {};
@@ -37477,7 +37486,7 @@ function registerAnimationTools(server) {
         save: external_exports.boolean().default(false),
         ...outputSchema
       },
-      annotations: READ
+      annotations: WRITE
     },
     async (args) => {
       try {
@@ -37630,6 +37639,7 @@ function registerAdvancedTools(server) {
         const dir = args.formats?.length ? needDir(args) : void 0;
         const [file2] = args.open_path ? collectInputs([args.open_path], void 0, SPEC.opens) : [];
         return await withSession(async (s) => {
+          s.overwrite = args.overwrite;
           if (file2) await SPEC.open(s, file2);
           else await SPEC.start(s);
           const values = [];

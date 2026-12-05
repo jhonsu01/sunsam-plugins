@@ -1,7 +1,7 @@
 {
   "name": "texturecraft-bridge",
   "displayName": "TextureCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Texture 3D models with the TextureCraft app installed on Windows, macOS or Linux: fills, procedural patterns, built-in materials, projected pictures and decals on your meshes, baked mesh maps, and texture export for glTF, Unreal, Unity, Blender and Godot with the mesh. Not affiliated with TextureCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

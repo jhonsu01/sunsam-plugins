@@ -36729,6 +36729,13 @@ var WordCraftSession = class _WordCraftSession {
   workDir;
   queue = Promise.resolve();
   staged = /* @__PURE__ */ new Map();
+  /** Raw engine commands (run_wordcraft_commands): writes onto existing files need `overwrite`, folders are not inputs.
+   *  The other tools check their own targets before they save. */
+  guard = false;
+  /** Whether a raw save or export may replace a file that already exists (the tool's `overwrite`). */
+  overwrite = false;
+  /** Files this session wrote: later saves in the same job may replace them. */
+  created = /* @__PURE__ */ new Set();
   written = /* @__PURE__ */ new Map();
   stageCount = 0;
   constructor(cli, connect2, author) {
@@ -36826,6 +36833,7 @@ var WordCraftSession = class _WordCraftSession {
     for (const [k, v] of Object.entries(params)) {
       if (typeof v !== "string" || !PATH_KEY.test(k) || !isAbsoluteAny(v) || this.inside(v)) continue;
       const real = path2.resolve(v);
+      if (this.guard && writes && (0, import_fs3.existsSync)(real) && !this.overwrite && !this.created.has(real)) throw new Error(`${v} already exists. Pass overwrite: true to replace it.`);
       const isWrite = writes || !(0, import_fs3.existsSync)(real);
       if (isWrite) {
         const dir = path2.join(this.workDir, "out", String(++this.stageCount));
@@ -36834,6 +36842,7 @@ var WordCraftSession = class _WordCraftSession {
         moves.push([tmp, real]);
         out[k] = tmp.replace(/\\/g, "/");
       } else {
+        if (this.guard && (0, import_fs3.statSync)(real).isDirectory()) throw new Error(`${v} is a folder; engine commands take files.`);
         let copy = this.staged.get(real);
         if (!copy) {
           const dir = path2.join(this.workDir, "in", String(++this.stageCount));
@@ -36861,6 +36870,7 @@ var WordCraftSession = class _WordCraftSession {
           (0, import_fs3.rmSync)(from, { recursive: true, force: true });
         } else moveFile(from, to);
       }
+      this.created.add(dst);
       this.written.set(tmp.replace(/\\/g, "/"), dst);
       this.staged.delete(dst);
     }
@@ -37265,6 +37275,8 @@ function registerAdvancedTools(server) {
         if (args.formats?.length && (!dir || !path5.isAbsolute(dir))) throw new Error("Saving needs an absolute output_dir or output_path.");
         return await withSession(
           async (s) => {
+            s.guard = true;
+            s.overwrite = args.overwrite;
             if (args.open_path) {
               const [file2] = collectInputs([args.open_path]);
               await s.json("open_document", { path: file2 });

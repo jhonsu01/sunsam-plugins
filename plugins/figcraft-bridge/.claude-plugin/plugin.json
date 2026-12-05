@@ -1,7 +1,7 @@
 {
   "name": "figcraft-bridge",
   "displayName": "FigCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design screens, web pages, components and icons with the FigCraft app installed on Windows, macOS or Linux: frames with auto layout, text, shapes and components with instances, a design review with automatic fixes, and export to PNG, JPG, SVG, PDF and WEBP. Not affiliated with FigCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

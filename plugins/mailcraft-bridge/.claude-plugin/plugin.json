@@ -1,7 +1,7 @@
 {
   "name": "mailcraft-bridge",
   "displayName": "MailCraft Bridge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Read, search and convert mail with the MailCraft app installed on Windows, macOS or Linux: messages of mailboxes, .eml, .mbox and Outlook .pst files, calendars and contacts, conversion between .mailcraft, .mbox, .eml, .ics and .vcf, and drafts saved as .eml. Never sends mail. Not affiliated with MailCraft or UCS Labs.",
   "author": {
     "name": "Jhon Supelano",

@@ -217,7 +217,7 @@
       "displayName": "WordCraft Bridge",
       "source": "./plugins/wordcraft-bridge",
       "description": "Write, edit (find/replace, comments, tracked changes), mail-merge, convert and preview documents with the WordCraft word processor installed on Windows, macOS or Linux. Not affiliated with WordCraft or Storytold.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -333,7 +333,7 @@
       "displayName": "FigCraft Bridge",
       "source": "./plugins/figcraft-bridge",
       "description": "Design screens, web pages, components and icons with the FigCraft app installed on Windows, macOS or Linux: frames with auto layout, text, shapes and components with instances, a design review with automatic fixes, and export to PNG, JPG, SVG, PDF and WEBP. Not affiliated with FigCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -362,7 +362,7 @@
       "displayName": "AniCraft Bridge",
       "source": "./plugins/anicraft-bridge",
       "description": "Make 2D animations with the AniCraft app installed on Windows, macOS or Linux: layers of shapes and text with eased keyframe tweens, edits of .anicraft and Animate .fla files, and export to GIF, MP4, WebM, animated PNG / WebP, HTML, Lottie and sprite sheets. Not affiliated with AniCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -391,7 +391,7 @@
       "displayName": "TextureCraft Bridge",
       "source": "./plugins/texturecraft-bridge",
       "description": "Texture 3D models with the TextureCraft app installed on Windows, macOS or Linux: fills, procedural patterns, built-in materials, projected pictures and decals on your meshes, baked mesh maps, and texture export for glTF, Unreal, Unity, Blender and Godot with the mesh. Not affiliated with TextureCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -420,7 +420,7 @@
       "displayName": "MaterialCraft Bridge",
       "source": "./plugins/materialcraft-bridge",
       "description": "Make PBR materials with the MaterialCraft app installed on Windows, macOS or Linux: materials from a photo or from values, cooking of Substance Designer .sbs and .mcraft packages into texture maps, portable .mcmat materials and 3D renders. Not affiliated with MaterialCraft or Storytold.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -449,7 +449,7 @@
       "displayName": "MailCraft Bridge",
       "source": "./plugins/mailcraft-bridge",
       "description": "Read, search and convert mail with the MailCraft app installed on Windows, macOS or Linux: messages of mailboxes, .eml, .mbox and Outlook .pst files, calendars and contacts, conversion between .mailcraft, .mbox, .eml, .ics and .vcf, and drafts saved as .eml. Never sends mail. Not affiliated with MailCraft or UCS Labs.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"

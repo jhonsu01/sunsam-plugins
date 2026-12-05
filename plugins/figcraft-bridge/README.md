@@ -44,7 +44,7 @@ All settings are optional; leave them empty to auto-detect.
 
 ## What this plugin runs, reads and sends
 
-- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/figcraft-mcp-server](https://github.com/jhonsu01/figcraft-mcp-server) version 1.0.0 (source code, tests and changelog are in that repository).
+- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/figcraft-mcp-server](https://github.com/jhonsu01/figcraft-mcp-server) version 1.0.1 (source code, tests and changelog are in that repository).
 - The server runs the **FigCraft engine installed on your computer** (`figcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_figcraft` does it start the FigCraft desktop app, to open files there; it never drives the app and opens no network socket.
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above (`FIGCRAFT_DIR`, `FIGCRAFT_CLI`).

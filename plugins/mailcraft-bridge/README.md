@@ -44,7 +44,7 @@ All settings are optional; leave them empty to auto-detect.
 
 ## What this plugin runs, reads and sends
 
-- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/mailcraft-mcp-server](https://github.com/jhonsu01/mailcraft-mcp-server) version 1.0.1 (source code, tests and changelog are in that repository).
+- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/mailcraft-mcp-server](https://github.com/jhonsu01/mailcraft-mcp-server) version 1.0.2 (source code, tests and changelog are in that repository).
 - The server runs the **MailCraft engine installed on your computer** (`mailcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_mailcraft` does it start the MailCraft desktop app, to open files there; it never drives the app and opens no network socket.
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above (`MAILCRAFT_DIR`, `MAILCRAFT_CLI`).
