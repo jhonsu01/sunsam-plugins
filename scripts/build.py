@@ -21,8 +21,10 @@ MARKETPLACE = 'https://raw.githubusercontent.com/jhonsu01/marketplace-SunsamCode
 REPO = 'https://github.com/jhonsu01/sunsam-plugins'
 CRAFT = ['designcraft', 'effectcraft', 'lightcraft', 'photocraft', 'vectorcraft', 'filmcraft', 'pdfcraft', 'wordcraft', 'soundcraft', 'deckcraft', 'gridcraft',
          'figcraft', 'anicraft', 'texturecraft', 'materialcraft', 'mailcraft']
-# Whether a connector drives the app through its loopback control channel is read from the released manifest:
-# only those have a control_port setting. The others open no socket at all.
+# Connectors that drive their app through its loopback control channel (open_in_<app> control=true): the only socket
+# a server opens. Reviewed here; a release whose manifest disagrees (a control_port setting gained or lost) stops the
+# build until this list is changed on purpose. The others open no socket at all.
+CONTROL = {'designcraft', 'effectcraft', 'lightcraft', 'photocraft', 'vectorcraft', 'filmcraft', 'wordcraft', 'soundcraft', 'deckcraft', 'gridcraft'}
 LOCK = os.path.join(ROOT, 'releases.lock.json')
 AUTHOR = {'name': 'Jhon Supelano', 'url': 'https://github.com/jhonsu01'}
 OUR_REPO = re.compile(r'^https://github\.com/jhonsu01/[A-Za-z0-9._-]+$')
@@ -36,18 +38,22 @@ def fetch(url):
         return r.read()
 
 
-def has_control(m):
-    return 'control_port' in (m.get('user_config') or {})
+def has_control(app, m):
+    declared = 'control_port' in (m.get('user_config') or {})
+    if declared != (app in CONTROL):
+        sys.exit(f'{app}: the release {"has" if declared else "has no"} control_port setting but CONTROL says otherwise. '
+                 'Review the change, then update CONTROL in scripts/build.py.')
+    return declared
 
 
-def readme(app, m, c, has_shot):
+def readme(app, m, c, has_shot, control):
     App = m['display_name'].replace(' Bridge', '')
     env = m['server']['mcp_config'].get('env', {})
     tools = '\n'.join(f"| `{t['name']}` | {t['description']} |" for t in m.get('tools', []))
     config = '\n'.join(f"| `{k}` | {v['title']} | {v['description']} |" for k, v in m.get('user_config', {}).items())
     long = m['long_description'].split('\n\nThe connector drives')[0]
     control = (f'Only with `open_in_{app}` does it start the {App} desktop app, to open files there; it never drives the app and opens no network socket.'
-               if not has_control(m) else
+               if not control else
                f'Only with `open_in_{app}` does it start the {App} desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).')
     shot = f"\n![{App} Bridge: example result](assets/screenshot.png)\n" if has_shot else ''
     return f"""# {m['display_name']}
@@ -135,6 +141,7 @@ def main():
         repo = checked_repo(app, c['repository'])
         if not SAFE_NAME.match(m['display_name']):
             sys.exit(f'{app}: unexpected display name {m["display_name"]!r}')
+        control = has_control(app, m)  # before anything is written: a drift stops the build with the folders intact
         name = f'{app}-bridge'
         out = os.path.join(ROOT, 'plugins', name)
         shutil.rmtree(out, ignore_errors=True)
@@ -169,13 +176,13 @@ def main():
             'userConfig': {k: {**{kk: vv for kk, vv in v.items() if kk in USER_CONFIG_KEYS}, 'default': v.get('default', '')} for k, v in m.get('user_config', {}).items()},
             'mcpServers': {server: {'command': 'node', 'args': ['${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs'], 'env': env}},
             # the only socket a server opens: the app's optional control channel on this computer (open_in_<app> control=true)
-            'network': {'hosts': ['127.0.0.1'] if has_control(m) else []},
+            'network': {'hosts': ['127.0.0.1'] if control else []},
         }
         with open(os.path.join(out, '.claude-plugin', 'plugin.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(plugin, f, indent=2, ensure_ascii=False)
             f.write('\n')
         with open(os.path.join(out, 'README.md'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(readme(app, m, c, has_shot))
+            f.write(readme(app, m, c, has_shot, control))
         # display fields on the entry too: users see them in the listing before installing
         entries.append({
             'name': name,
