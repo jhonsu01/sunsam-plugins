@@ -1,9 +1,9 @@
 # Craft Bridges for Claude
 
-Community **Claude Code plugins** that connect Claude to the open-source **Craft apps** (by Storytold, and MailCraft by UCS Labs) installed on your
+Community **Claude Code plugins** that connect Claude to the open-source **Craft apps** (by Storytold, MailCraft by UCS Labs and SolidCraft by Tangency Labs) installed on your
 computer, on Windows, macOS and Linux. Each plugin adds a local MCP server whose tools create, edit, convert and preview
 files with the app's own engine: page layouts, motion graphics, photos, vector art, video, PDFs, documents, music,
-presentations, spreadsheets, interface designs, 2D animation, 3D textures, materials and mail files. Everything runs locally; nothing is sent anywhere.
+presentations, spreadsheets, interface designs, 2D animation, 3D textures, materials, mail files and parametric 3D parts. Everything runs locally; nothing is sent anywhere.
 
 | Plugin | What it does |
 | --- | --- |
@@ -23,6 +23,7 @@ presentations, spreadsheets, interface designs, 2D animation, 3D textures, mater
 | [TextureCraft Bridge](plugins/texturecraft-bridge) | 3D texturing: fills, patterns, materials, pictures and decals on meshes, baking; glTF, Unreal, Unity textures |
 | [MaterialCraft Bridge](plugins/materialcraft-bridge) | PBR materials from a photo or values, Substance .sbs packages cooked into maps, 3D renders |
 | [MailCraft Bridge](plugins/mailcraft-bridge) | Mail files: read and search mailboxes, .eml, .mbox, .pst, calendars and contacts, convert, drafts; never sends |
+| [Parametric CAD Bridge](plugins/parametric-cad-bridge) | Parametric 3D parts with SolidCraft: parameters and features, edits by parameter, measurements; STEP, STL, 3MF, OBJ, GLB |
 
 ## Install in Claude Code
 
@@ -49,5 +50,6 @@ The plugins run only on your computer, make no network requests and store nothin
 
 ## License
 
-Apache-2.0 (see each plugin's LICENSE). The Craft apps are © Storytold (MIT or Apache-2.0). These plugins are a
-community project by Jhon Supelano and are not affiliated with or endorsed by Storytold or Anthropic.
+Apache-2.0 (see each plugin's LICENSE). The apps are © their authors: Storytold, UCS Labs (MailCraft) and Tangency Labs
+(SolidCraft), under their own licences. These plugins are a community project by Jhon Supelano and are not affiliated
+with or endorsed by them or Anthropic. The SolidCraft name is used only to say which app Parametric CAD Bridge works with.

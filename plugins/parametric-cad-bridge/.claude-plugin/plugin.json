@@ -1,0 +1,62 @@
+{
+  "name": "parametric-cad-bridge",
+  "displayName": "Parametric CAD Bridge",
+  "version": "1.0.1",
+  "description": "Model parametric 3D parts with the SolidCraft CAD app installed on Windows, macOS or Linux: parameters and features (boxes, cylinders, holes, fillets, shells, sketches, patterns), edits by parameter, STEP, STL, 3MF, OBJ and GLB export, measurements and pictures. Not affiliated with SolidCraft or Tangency Labs.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "homepage": "https://github.com/jhonsu01/parametric-cad-mcp-server",
+  "repository": "https://github.com/jhonsu01/sunsam-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "solidcraft",
+    "cad",
+    "3d",
+    "parametric",
+    "step",
+    "stl",
+    "3mf",
+    "3d-printing",
+    "mechanical",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/jhonsu01/parametric-cad-mcp-server#readme",
+  "supportUrl": "https://github.com/jhonsu01/parametric-cad-mcp-server/issues",
+  "privacyPolicyUrl": "https://github.com/jhonsu01/sunsam-plugins/blob/main/PRIVACY.md",
+  "userConfig": {
+    "solidcraft_dir": {
+      "type": "directory",
+      "title": "SolidCraft folder",
+      "description": "Install folder of SolidCraft (or SolidCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\SolidCraft, C:\\Program Files\\ArtCraft\\SolidCraft, /Applications/SolidCraft.app, /usr/bin, /opt/solidcraft or PATH.",
+      "required": false,
+      "default": ""
+    },
+    "solidcraft_cli": {
+      "type": "file",
+      "title": "solidcraft-cli executable (optional)",
+      "description": "Only if solidcraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "parametric-cad": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs"
+      ],
+      "env": {
+        "SOLIDCRAFT_DIR": "${user_config.solidcraft_dir}",
+        "SOLIDCRAFT_CLI": "${user_config.solidcraft_cli}"
+      }
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

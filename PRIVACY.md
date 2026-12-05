@@ -21,7 +21,7 @@ MaterialCraft and MailCraft Bridge). Last updated 2026-12-05.
 
 ## Third parties
 
-The Craft apps are open-source projects by Storytold, installed and run by you; their own privacy terms apply to them.
+The apps are open-source projects by Storytold, UCS Labs (MailCraft) and Tangency Labs (SolidCraft), installed and run by you; their own privacy terms apply to them.
 Claude, the app you use the plugins from, is provided by Anthropic under its own terms and privacy policy.
 
 ## Children

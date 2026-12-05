@@ -14,7 +14,7 @@ Work with mail files using the MailCraft you already have installed on Windows, 
 
 ## Requirements
 
-- **MailCraft** installed on Windows, macOS or Linux, with its command-line engine `mailcraft-cli` ([MailCraft releases](https://github.com/storytold/mailcraft/releases); on macOS also the separate `mailcraft-cli` zip). The plugin finds it in the standard install folders or on `PATH`; otherwise set its folder in the plugin settings.
+- **MailCraft** installed on Windows, macOS or Linux, with its command-line engine `mailcraft-cli` ([MailCraft releases](https://github.com/UCSLabs/mailcraft/releases); on macOS also the separate `mailcraft-cli` zip). The plugin finds it in the standard install folders or on `PATH`; otherwise set its folder in the plugin settings.
 - **Node.js 20 or later** on `PATH` (the plugin's MCP server runs with `node`).
 - Claude Code or another Claude app that runs local MCP servers from plugins.
 
@@ -67,4 +67,4 @@ Issues and questions: [https://github.com/jhonsu01/mailcraft-mcp-server/issues](
 
 ## License
 
-Apache-2.0. MailCraft is an open-source project by Storytold (MIT or Apache-2.0). This plugin is a community project by Jhon Supelano; it is not affiliated with or endorsed by MailCraft, Storytold or Anthropic.
+Apache-2.0. MailCraft is an open-source project by UCS Labs (MIT or Apache-2.0). This plugin is a community project by Jhon Supelano; it is not affiliated with or endorsed by MailCraft, UCS Labs or Anthropic.

@@ -49,6 +49,11 @@
     "url": "https://github.com/jhonsu01/materialcraft-mcp-server/releases/download/v1.0.1/materialcraft-mcp-server.mcpb",
     "sha256": "84fc5ad25b0e50c31e7738d269eeeebd1b7e20241de174f5e3521c3b67bb6769"
   },
+  "parametric-cad": {
+    "version": "1.0.1",
+    "url": "https://github.com/jhonsu01/parametric-cad-mcp-server/releases/download/v1.0.1/parametric-cad-mcp-server.mcpb",
+    "sha256": "0b5189a8c7d91d2cd90a01e422d0300db7577f65c0a0bacaa9aadc9eb27bb88f"
+  },
   "pdfcraft": {
     "version": "1.0.4",
     "url": "https://github.com/jhonsu01/pdfcraft-mcp-server/releases/download/v1.0.4/pdfcraft-mcp-server.mcpb",

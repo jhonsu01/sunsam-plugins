@@ -20,7 +20,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKETPLACE = 'https://raw.githubusercontent.com/jhonsu01/marketplace-SunsamCode/main/marketplace.json'
 REPO = 'https://github.com/jhonsu01/sunsam-plugins'
 CRAFT = ['designcraft', 'effectcraft', 'lightcraft', 'photocraft', 'vectorcraft', 'filmcraft', 'pdfcraft', 'wordcraft', 'soundcraft', 'deckcraft', 'gridcraft',
-         'figcraft', 'anicraft', 'texturecraft', 'materialcraft', 'mailcraft']
+         'figcraft', 'anicraft', 'texturecraft', 'materialcraft', 'mailcraft', 'parametric-cad']
+# The app each connector drives, when it is not the Storytold app named like the connector:
+# (app name, GitHub repository, owner, note shown with the licence)
+ORIGIN = {
+    'mailcraft': ('MailCraft', 'UCSLabs/mailcraft', 'UCS Labs', ''),
+    'parametric-cad': ('SolidCraft', 'tangency-labs/solidcraft', 'Tangency Labs',
+                       ' The SolidCraft name is used only to say which app this plugin works with; the plugin does not use the SolidCraft logo or icon.'),
+}
 # Connectors that drive their app through its loopback control channel (open_in_<app> control=true): the only socket
 # a server opens. Reviewed here; a release whose manifest disagrees (a control_port setting gained or lost) stops the
 # build until this list is changed on purpose. The others open no socket at all.
@@ -47,15 +54,16 @@ def has_control(app, m):
 
 
 def readme(app, m, c, has_shot, control):
-    App = m['display_name'].replace(' Bridge', '')
+    App, origin, owner, note = ORIGIN.get(app, (m['display_name'].replace(' Bridge', ''), f'storytold/{app}', 'Storytold', ''))
+    cli, tool = f'{App.lower()}-cli', App.lower()
     env = m['server']['mcp_config'].get('env', {})
     tools = '\n'.join(f"| `{t['name']}` | {t['description']} |" for t in m.get('tools', []))
     config = '\n'.join(f"| `{k}` | {v['title']} | {v['description']} |" for k, v in m.get('user_config', {}).items())
     long = m['long_description'].split('\n\nThe connector drives')[0]
-    control = (f'Only with `open_in_{app}` does it start the {App} desktop app, to open files there; it never drives the app and opens no network socket.'
+    control = (f'Only with `open_in_{tool}` does it start the {App} desktop app, to open files there; it never drives the app and opens no network socket.'
                if not control else
-               f'Only with `open_in_{app}` does it start the {App} desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).')
-    shot = f"\n![{App} Bridge: example result](assets/screenshot.png)\n" if has_shot else ''
+               f'Only with `open_in_{tool}` does it start the {App} desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).')
+    shot = f"\n![{m['display_name']}: example result](assets/screenshot.png)\n" if has_shot else ''
     return f"""# {m['display_name']}
 
 {m['description']}
@@ -64,7 +72,7 @@ def readme(app, m, c, has_shot, control):
 
 ## Requirements
 
-- **{App}** installed on Windows, macOS or Linux, with its command-line engine `{app}-cli` ([{App} releases](https://github.com/storytold/{app}/releases); on macOS also the separate `{app}-cli` zip). The plugin finds it in the standard install folders or on `PATH`; otherwise set its folder in the plugin settings.
+- **{App}** installed on Windows, macOS or Linux, with its command-line engine `{cli}` ([{App} releases](https://github.com/{origin}/releases); on macOS also the separate `{cli}` zip). The plugin finds it in the standard install folders or on `PATH`; otherwise set its folder in the plugin settings.
 - **Node.js 20 or later** on `PATH` (the plugin's MCP server runs with `node`).
 - Claude Code or another Claude app that runs local MCP servers from plugins.
 
@@ -85,7 +93,7 @@ All settings are optional; leave them empty to auto-detect.
 ## What this plugin runs, reads and sends
 
 - It starts one **local MCP server**: `node ${{CLAUDE_PLUGIN_ROOT}}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [{c['repository'].split('github.com/')[1]}]({c['repository']}) version {m['version']} (source code, tests and changelog are in that repository).
-- The server runs the **{App} engine installed on your computer** (`{app}-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. {control}
+- The server runs the **{App} engine installed on your computer** (`{cli}`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. {control}
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above ({', '.join(f'`{k}`' for k in env)}).
 - It installs nothing and runs no package manager: everything it needs is in this folder.
@@ -107,7 +115,7 @@ Issues and questions: [{c['repository']}/issues]({c['repository']}/issues). Priv
 
 ## License
 
-{m['license']}. {App} is an open-source project by Storytold (MIT or Apache-2.0). This plugin is a community project by {AUTHOR['name']}; it is not affiliated with or endorsed by {App}, Storytold or Anthropic.
+{m['license']}. {App} is an open-source project by {owner} (MIT or Apache-2.0). This plugin is a community project by {AUTHOR['name']}; it is not affiliated with or endorsed by {App}, {owner} or Anthropic.{note}
 """
 
 

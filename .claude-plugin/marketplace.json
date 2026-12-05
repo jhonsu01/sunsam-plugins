@@ -472,6 +472,35 @@
         "windows"
       ],
       "category": "productivity"
+    },
+    {
+      "name": "parametric-cad-bridge",
+      "displayName": "Parametric CAD Bridge",
+      "source": "./plugins/parametric-cad-bridge",
+      "description": "Model parametric 3D parts with the SolidCraft CAD app installed on Windows, macOS or Linux: parameters and features (boxes, cylinders, holes, fillets, shells, sketches, patterns), edits by parameter, STEP, STL, 3MF, OBJ and GLB export, measurements and pictures. Not affiliated with SolidCraft or Tangency Labs.",
+      "version": "1.0.1",
+      "author": {
+        "name": "Jhon Supelano",
+        "url": "https://github.com/jhonsu01"
+      },
+      "homepage": "https://github.com/jhonsu01/parametric-cad-mcp-server",
+      "repository": "https://github.com/jhonsu01/sunsam-plugins",
+      "license": "Apache-2.0",
+      "keywords": [
+        "solidcraft",
+        "cad",
+        "3d",
+        "parametric",
+        "step",
+        "stl",
+        "3mf",
+        "3d-printing",
+        "mechanical",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "category": "design"
     }
   ]
 }
