@@ -58,8 +58,8 @@ All settings are optional; leave them empty to auto-detect.
 
 ## What this plugin runs, reads and sends
 
-- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/pdfcraft-mcp-server](https://github.com/jhonsu01/pdfcraft-mcp-server) version 1.0.3 (source code, tests and changelog are in that repository).
-- The server runs the **PdfCraft engine installed on your computer** (`pdfcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_pdfcraft` does it start the PdfCraft desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).
+- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/pdfcraft-mcp-server](https://github.com/jhonsu01/pdfcraft-mcp-server) version 1.0.4 (source code, tests and changelog are in that repository).
+- The server runs the **PdfCraft engine installed on your computer** (`pdfcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_pdfcraft` does it start the PdfCraft desktop app, to open files there; it never drives the app and opens no network socket.
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above (`PDFCRAFT_DIR`, `PDFCRAFT_CLI`, `PDFCRAFT_ROOT`).
 - It installs nothing and runs no package manager: everything it needs is in this folder.

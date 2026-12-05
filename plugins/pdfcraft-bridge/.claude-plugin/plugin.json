@@ -1,7 +1,7 @@
 {
   "name": "pdfcraft-bridge",
   "displayName": "PdfCraft Bridge",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Read, split, merge, organize, watermark, protect, redact, fill, sign, convert, compress and OCR PDFs with the PdfCraft editor installed on Windows, macOS or Linux. Not affiliated with PdfCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",
@@ -65,8 +65,6 @@
     }
   },
   "network": {
-    "hosts": [
-      "127.0.0.1"
-    ]
+    "hosts": []
   }
 }

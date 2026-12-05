@@ -45,7 +45,7 @@ All settings are optional; leave them empty to auto-detect.
 
 ## What this plugin runs, reads and sends
 
-- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/designcraft-mcp-server](https://github.com/jhonsu01/designcraft-mcp-server) version 1.0.4 (source code, tests and changelog are in that repository).
+- It starts one **local MCP server**: `node ${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs`. `dist/bundle.cjs` is the readable, unminified build of [jhonsu01/designcraft-mcp-server](https://github.com/jhonsu01/designcraft-mcp-server) version 1.0.5 (source code, tests and changelog are in that repository).
 - The server runs the **DesignCraft engine installed on your computer** (`designcraft-cli`) as a child process, one private engine per job in a temporary folder that is deleted afterwards. Only with `open_in_designcraft` does it start the DesignCraft desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).
 - It **reads only the files you name** (absolute paths) and **writes new files only where you ask**, never overwriting an existing file unless you set `overwrite: true`.
 - It makes **no network requests**, sends no telemetry and stores no data. Its environment variables are only the settings above (`DESIGNCRAFT_DIR`, `DESIGNCRAFT_CLI`, `DESIGNCRAFT_CONTROL_PORT`).

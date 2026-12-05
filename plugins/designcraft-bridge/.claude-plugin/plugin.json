@@ -1,7 +1,7 @@
 {
   "name": "designcraft-bridge",
   "displayName": "DesignCraft Bridge",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Lay out flyers, posters, brochures, menus, cards, certificates and book pages, mail-merge CSV data, edit .designcraft and InDesign .idml documents and export print-ready PDF (PDF/X-4), PNG, IDML, EPUB and HTML, using the DesignCraft publishing app installed on Windows, macOS or Linux. Not affiliated with DesignCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

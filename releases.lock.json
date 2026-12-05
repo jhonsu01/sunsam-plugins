@@ -5,19 +5,19 @@
     "sha256": "76b69ce8f6842e530fc22d6848181585a771ba6a750f3bafa1834e0400b95bb5"
   },
   "deckcraft": {
-    "version": "1.0.1",
-    "url": "https://github.com/jhonsu01/deckcraft-mcp-server/releases/download/v1.0.1/deckcraft-mcp-server.mcpb",
-    "sha256": "d3d860c86e704532d43929cbca353bfb90e4b73fb9a888b2678ddd6d958dfa12"
+    "version": "1.0.2",
+    "url": "https://github.com/jhonsu01/deckcraft-mcp-server/releases/download/v1.0.2/deckcraft-mcp-server.mcpb",
+    "sha256": "84d46a1dfbe0ae015b03ae6d345523f83897ce4bdaae3a6fb880458eb37bc75e"
   },
   "designcraft": {
-    "version": "1.0.4",
-    "url": "https://github.com/jhonsu01/designcraft-mcp-server/releases/download/v1.0.4/designcraft-mcp-server.mcpb",
-    "sha256": "a2e51e5e97bd3dd70fe1d424a9aaf610691d1eb1c15ae0d2c2e529c033cbbeff"
+    "version": "1.0.5",
+    "url": "https://github.com/jhonsu01/designcraft-mcp-server/releases/download/v1.0.5/designcraft-mcp-server.mcpb",
+    "sha256": "de319b314e5ab1d43b7e883e147b469a9d33b1ca81d302080ba8db139e529615"
   },
   "effectcraft": {
-    "version": "1.0.5",
-    "url": "https://github.com/jhonsu01/effectcraft-mcp-server/releases/download/v1.0.5/effectcraft-mcp-server.mcpb",
-    "sha256": "27bd9ce3741eb0edfd16f03b0104c5c764a369340207fac5adc639d28ab9d041"
+    "version": "1.0.6",
+    "url": "https://github.com/jhonsu01/effectcraft-mcp-server/releases/download/v1.0.6/effectcraft-mcp-server.mcpb",
+    "sha256": "680cf3d9aa7aa2507280437383f3540a9392401cfc35e9ea0a150ce3cc1dcc04"
   },
   "figcraft": {
     "version": "1.0.0",
@@ -25,19 +25,19 @@
     "sha256": "8d6c3da8a305363961b93930eafc01f53d35134174aa72693294a455fb6c63bf"
   },
   "filmcraft": {
-    "version": "1.1.5",
-    "url": "https://github.com/jhonsu01/filmcraft-mcp-server/releases/download/v1.1.5/filmcraft-mcp-server.mcpb",
-    "sha256": "e90022b71668b86776757e4f62f5259b24b51146c28e32ed75b500d24aae8d78"
+    "version": "1.1.6",
+    "url": "https://github.com/jhonsu01/filmcraft-mcp-server/releases/download/v1.1.6/filmcraft-mcp-server.mcpb",
+    "sha256": "a0ccfeb193a9d55a577004ded31c71281436c68d31261e868739be5fb60730dc"
   },
   "gridcraft": {
-    "version": "1.0.0",
-    "url": "https://github.com/jhonsu01/gridcraft-mcp-server/releases/download/v1.0.0/gridcraft-mcp-server.mcpb",
-    "sha256": "20e7c088f07bef2b8785697c2a85a9cad49152a41cd3ca5c242dc559d615d3ed"
+    "version": "1.0.1",
+    "url": "https://github.com/jhonsu01/gridcraft-mcp-server/releases/download/v1.0.1/gridcraft-mcp-server.mcpb",
+    "sha256": "ab2b3620c8c9f800c54ffc8cb4432f03a86aa3d648cce46765ef2b47255e9059"
   },
   "lightcraft": {
-    "version": "1.0.3",
-    "url": "https://github.com/jhonsu01/lightcraft-mcp-server/releases/download/v1.0.3/lightcraft-mcp-server.mcpb",
-    "sha256": "e05f7cdc62b670cd72fac1e6227ba74d9eacb6d1e8bdee779d0b8185be503722"
+    "version": "1.0.4",
+    "url": "https://github.com/jhonsu01/lightcraft-mcp-server/releases/download/v1.0.4/lightcraft-mcp-server.mcpb",
+    "sha256": "c92435b815f57cba5ac3fc0b2c74c3309a0a91a2a36c9e2a15115a398c7346f2"
   },
   "mailcraft": {
     "version": "1.0.1",
@@ -50,19 +50,19 @@
     "sha256": "84fc5ad25b0e50c31e7738d269eeeebd1b7e20241de174f5e3521c3b67bb6769"
   },
   "pdfcraft": {
-    "version": "1.0.3",
-    "url": "https://github.com/jhonsu01/pdfcraft-mcp-server/releases/download/v1.0.3/pdfcraft-mcp-server.mcpb",
-    "sha256": "3caddf6bc278948adf5f8e01c2c94ab34ab38df2fef0ab1e7cd894d49cbb6d04"
+    "version": "1.0.4",
+    "url": "https://github.com/jhonsu01/pdfcraft-mcp-server/releases/download/v1.0.4/pdfcraft-mcp-server.mcpb",
+    "sha256": "28e88d389489f76e7155d5ae233da4889512f39d1171dd6ec1eb79eda67f7f91"
   },
   "photocraft": {
-    "version": "1.0.3",
-    "url": "https://github.com/jhonsu01/photocraft-mcp-server/releases/download/v1.0.3/photocraft-mcp-server.mcpb",
-    "sha256": "2a6524ec4465ca8e1440e95733ce450477b8965d4f5a2cca5e62eb1cce89d054"
+    "version": "1.0.4",
+    "url": "https://github.com/jhonsu01/photocraft-mcp-server/releases/download/v1.0.4/photocraft-mcp-server.mcpb",
+    "sha256": "20e47c8149d767e9aed90a62cc53a86a6159fe1addf6ccfde007116227731ad2"
   },
   "soundcraft": {
-    "version": "1.0.0",
-    "url": "https://github.com/jhonsu01/soundcraft-mcp-server/releases/download/v1.0.0/soundcraft-mcp-server.mcpb",
-    "sha256": "c0ef32539d11237452b9bad515df28b8cb898a0d8ac8da24650cda8780589a04"
+    "version": "1.0.1",
+    "url": "https://github.com/jhonsu01/soundcraft-mcp-server/releases/download/v1.0.1/soundcraft-mcp-server.mcpb",
+    "sha256": "7113b1e5fbf790f0a0877b17594afcbb325a5340ceb5f4877d44acafd5b85095"
   },
   "texturecraft": {
     "version": "1.0.0",
@@ -70,13 +70,13 @@
     "sha256": "872a606fd6022340fa64d428e5b4b6c84ad1b9c94b7dd5ce917df318bd7ebe67"
   },
   "vectorcraft": {
-    "version": "1.0.5",
-    "url": "https://github.com/jhonsu01/vectorcraft-mcp-server/releases/download/v1.0.5/vectorcraft-mcp-server.mcpb",
-    "sha256": "06bba9c97b1e386cf8f5133b903a402920732ef4abc0ac746889c07ed150ba6b"
+    "version": "1.0.6",
+    "url": "https://github.com/jhonsu01/vectorcraft-mcp-server/releases/download/v1.0.6/vectorcraft-mcp-server.mcpb",
+    "sha256": "9fd495cd734f076a9f530443cec60c61076cf8ce2f86cef2d157cc13caa91ff1"
   },
   "wordcraft": {
-    "version": "1.0.3",
-    "url": "https://github.com/jhonsu01/wordcraft-mcp-server/releases/download/v1.0.3/wordcraft-mcp-server.mcpb",
-    "sha256": "bef7eb3006a1351eb18cefcec21ceb3a8bd3050cb3445bb1bf1916c56c54fc4e"
+    "version": "1.0.4",
+    "url": "https://github.com/jhonsu01/wordcraft-mcp-server/releases/download/v1.0.4/wordcraft-mcp-server.mcpb",
+    "sha256": "658b081386701a6fc4bd21fe52b7a13a16619d0b2c9ecef66c8237dd7f2237d4"
   }
 }

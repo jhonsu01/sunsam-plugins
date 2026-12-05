@@ -21,8 +21,8 @@ MARKETPLACE = 'https://raw.githubusercontent.com/jhonsu01/marketplace-SunsamCode
 REPO = 'https://github.com/jhonsu01/sunsam-plugins'
 CRAFT = ['designcraft', 'effectcraft', 'lightcraft', 'photocraft', 'vectorcraft', 'filmcraft', 'pdfcraft', 'wordcraft', 'soundcraft', 'deckcraft', 'gridcraft',
          'figcraft', 'anicraft', 'texturecraft', 'materialcraft', 'mailcraft']
-# connectors without a live mode: they never start the app's control channel and open no socket at all
-NO_CONTROL = {'figcraft', 'anicraft', 'texturecraft', 'materialcraft', 'mailcraft'}
+# Whether a connector drives the app through its loopback control channel is read from the released manifest:
+# only those have a control_port setting. The others open no socket at all.
 LOCK = os.path.join(ROOT, 'releases.lock.json')
 AUTHOR = {'name': 'Jhon Supelano', 'url': 'https://github.com/jhonsu01'}
 OUR_REPO = re.compile(r'^https://github\.com/jhonsu01/[A-Za-z0-9._-]+$')
@@ -36,6 +36,10 @@ def fetch(url):
         return r.read()
 
 
+def has_control(m):
+    return 'control_port' in (m.get('user_config') or {})
+
+
 def readme(app, m, c, has_shot):
     App = m['display_name'].replace(' Bridge', '')
     env = m['server']['mcp_config'].get('env', {})
@@ -43,7 +47,7 @@ def readme(app, m, c, has_shot):
     config = '\n'.join(f"| `{k}` | {v['title']} | {v['description']} |" for k, v in m.get('user_config', {}).items())
     long = m['long_description'].split('\n\nThe connector drives')[0]
     control = (f'Only with `open_in_{app}` does it start the {App} desktop app, to open files there; it never drives the app and opens no network socket.'
-               if app in NO_CONTROL else
+               if not has_control(m) else
                f'Only with `open_in_{app}` does it start the {App} desktop app; with `control=true` that app listens on a loopback-only port on your own machine (`127.0.0.1`).')
     shot = f"\n![{App} Bridge: example result](assets/screenshot.png)\n" if has_shot else ''
     return f"""# {m['display_name']}
@@ -165,7 +169,7 @@ def main():
             'userConfig': {k: {**{kk: vv for kk, vv in v.items() if kk in USER_CONFIG_KEYS}, 'default': v.get('default', '')} for k, v in m.get('user_config', {}).items()},
             'mcpServers': {server: {'command': 'node', 'args': ['${CLAUDE_PLUGIN_ROOT}/dist/bundle.cjs'], 'env': env}},
             # the only socket a server opens: the app's optional control channel on this computer (open_in_<app> control=true)
-            'network': {'hosts': [] if app in NO_CONTROL else ['127.0.0.1']},
+            'network': {'hosts': ['127.0.0.1'] if has_control(m) else []},
         }
         with open(os.path.join(out, '.claude-plugin', 'plugin.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(plugin, f, indent=2, ensure_ascii=False)

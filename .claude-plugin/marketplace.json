@@ -14,7 +14,7 @@
       "displayName": "DesignCraft Bridge",
       "source": "./plugins/designcraft-bridge",
       "description": "Lay out flyers, posters, brochures, menus, cards, certificates and book pages, mail-merge CSV data, edit .designcraft and InDesign .idml documents and export print-ready PDF (PDF/X-4), PNG, IDML, EPUB and HTML, using the DesignCraft publishing app installed on Windows, macOS or Linux. Not affiliated with DesignCraft or Storytold.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -43,7 +43,7 @@
       "displayName": "EffectCraft Bridge",
       "source": "./plugins/effectcraft-bridge",
       "description": "Create motion graphics, animated titles and visual effects (text, shapes, media, keyframes, expressions, 306 effects, templates) and render MP4, ProRes, WebM, GIF, image sequences and Lottie, using the EffectCraft compositor installed on Windows, macOS or Linux. Not affiliated with EffectCraft or Storytold.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -72,7 +72,7 @@
       "displayName": "LightCraft Bridge",
       "source": "./plugins/lightcraft-bridge",
       "description": "Develop photos and raw files (auto tone, white balance, 114 sliders, presets, profiles, masks, spot healing, crop), merge HDR and panoramas, cull by sharpness and export JPEG, TIFF, WebP, AVIF or DNG, using the LightCraft raw developer installed on Windows, macOS or Linux. Not affiliated with LightCraft or Storytold.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -101,7 +101,7 @@
       "displayName": "PhotoCraft Bridge",
       "source": "./plugins/photocraft-bridge",
       "description": "Edit photos (resize, crop, adjustments, Camera Raw, filters, remove background, text, shapes, layer styles), create designs and convert between PSD, TIFF, PNG, JPEG, WebP, EXR and more, using the PhotoCraft editor installed on Windows, macOS or Linux. Not affiliated with PhotoCraft or Storytold.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -130,7 +130,7 @@
       "displayName": "VectorCraft Bridge",
       "source": "./plugins/vectorcraft-bridge",
       "description": "Vectorize images, convert between SVG, PDF, AI, EPS, DXF, PNG and more, create and recolor vector designs with shapes, text, charts and effects, using the VectorCraft editor installed on Windows, macOS or Linux. Not affiliated with VectorCraft or Storytold.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -159,7 +159,7 @@
       "displayName": "FilmCraft Bridge",
       "source": "./plugins/filmcraft-bridge",
       "description": "Split, trim, edit (effects, color looks, titles, speed, audio), join, convert and export video with the FilmCraft editor installed on Windows, macOS or Linux, and keep every edit editable. Not affiliated with FilmCraft or Storytold.",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -188,7 +188,7 @@
       "displayName": "PdfCraft Bridge",
       "source": "./plugins/pdfcraft-bridge",
       "description": "Read, split, merge, organize, watermark, protect, redact, fill, sign, convert, compress and OCR PDFs with the PdfCraft editor installed on Windows, macOS or Linux. Not affiliated with PdfCraft or Storytold.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -217,7 +217,7 @@
       "displayName": "WordCraft Bridge",
       "source": "./plugins/wordcraft-bridge",
       "description": "Write, edit (find/replace, comments, tracked changes), mail-merge, convert and preview documents with the WordCraft word processor installed on Windows, macOS or Linux. Not affiliated with WordCraft or Storytold.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -246,7 +246,7 @@
       "displayName": "SoundCraft Bridge",
       "source": "./plugins/soundcraft-bridge",
       "description": "Make music and audio with the SoundCraft DAW installed on Windows, macOS or Linux: multitrack sessions from audio files and synth or drum notes, effects, busses, mixdowns with loudness, stems, MIDI, audio processing and conversion. Not affiliated with SoundCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -275,7 +275,7 @@
       "displayName": "DeckCraft Bridge",
       "source": "./plugins/deckcraft-bridge",
       "description": "Create, edit and convert presentations with the DeckCraft app installed on Windows, macOS or Linux: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images. Not affiliated with DeckCraft or Storytold.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"
@@ -304,7 +304,7 @@
       "displayName": "GridCraft Bridge",
       "source": "./plugins/gridcraft-bridge",
       "description": "Build, edit, read and convert spreadsheets with the GridCraft app installed on Windows, macOS or Linux: sheets with live formulas, tables, formats, conditional formatting, charts and PivotTables, xlsx, csv, json, html and pdf. Not affiliated with GridCraft or Storytold.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jhon Supelano",
         "url": "https://github.com/jhonsu01"

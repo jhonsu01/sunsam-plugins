@@ -36579,6 +36579,7 @@ function defaultDirs(platform, env, home = os.homedir()) {
     const local = env["LOCALAPPDATA"] || p.join(home, "AppData", "Local");
     return [
       p.join(env["ProgramFiles"] || "C:\\Program Files", "DesignCraft"),
+      p.join(env["ProgramFiles"] || "C:\\Program Files", "ArtCraft", "DesignCraft"),
       p.join(env["ProgramFiles(x86)"] || "C:\\Program Files (x86)", "DesignCraft"),
       p.join(local, "Programs", "DesignCraft")
     ];
@@ -36603,7 +36604,7 @@ function resolveInstall(env = process.env, exists = import_fs.existsSync, platfo
   if (fromEnv) {
     let d = fromEnv;
     if (/\.app\/?$/i.test(d)) d = p.join(d, "Contents", "MacOS");
-    else if (/\.(exe|appimage)$/i.test(d) || /(^|[\\/])(designcraft|designcraft-cli|DesignCraft)$/.test(d)) d = p.dirname(d);
+    else if (/\.(exe|appimage)$/i.test(d) || /(^|[\\/])(designcraft|designcraft-cli|DesignCraft)$/.test(d) && !exists(p.join(d, names.cli))) d = p.dirname(d);
     dirs.push(d, p.join(d, "bin"));
   }
   dirs.push(...defaultDirs(platform, env, home));

@@ -1,7 +1,7 @@
 {
   "name": "soundcraft-bridge",
   "displayName": "SoundCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make music and audio with the SoundCraft DAW installed on Windows, macOS or Linux: multitrack sessions from audio files and synth or drum notes, effects, busses, mixdowns with loudness, stems, MIDI, audio processing and conversion. Not affiliated with SoundCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",

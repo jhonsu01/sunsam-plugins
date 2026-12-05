@@ -36577,6 +36577,7 @@ function defaultDirs(platform, env, home = os.homedir()) {
     const local = env["LOCALAPPDATA"] || p.join(home, "AppData", "Local");
     return [
       p.join(env["ProgramFiles"] || "C:\\Program Files", "FilmCraft"),
+      p.join(env["ProgramFiles"] || "C:\\Program Files", "ArtCraft", "FilmCraft"),
       p.join(env["ProgramFiles(x86)"] || "C:\\Program Files (x86)", "FilmCraft"),
       p.join(local, "Programs", "FilmCraft")
     ];
@@ -36601,7 +36602,7 @@ function resolveInstall(env = process.env, exists = import_fs.existsSync, platfo
   if (fromEnv) {
     let d = fromEnv;
     if (/\.app\/?$/i.test(d)) d = p.join(d, "Contents", "MacOS");
-    else if (/\.(exe|appimage)$/i.test(d) || /(^|[\\/])(filmcraft|filmcraft-cli|FilmCraft)$/.test(d)) d = p.dirname(d);
+    else if (/\.(exe|appimage)$/i.test(d) || /(^|[\\/])(filmcraft|filmcraft-cli|FilmCraft)$/.test(d) && !exists(p.join(d, names.cli))) d = p.dirname(d);
     dirs.push(d, p.join(d, "bin"));
   }
   dirs.push(...defaultDirs(platform, env, home));

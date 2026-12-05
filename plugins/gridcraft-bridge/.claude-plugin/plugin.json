@@ -1,7 +1,7 @@
 {
   "name": "gridcraft-bridge",
   "displayName": "GridCraft Bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build, edit, read and convert spreadsheets with the GridCraft app installed on Windows, macOS or Linux: sheets with live formulas, tables, formats, conditional formatting, charts and PivotTables, xlsx, csv, json, html and pdf. Not affiliated with GridCraft or Storytold.",
   "author": {
     "name": "Jhon Supelano",
